@@ -61,19 +61,6 @@
   aspect-ratio: 2160 / 520;
 }
 
-.rivanta-subpage-shell .logo-cover {
-  position: absolute;
-  z-index: -1;
-  top: -270px;
-  left: -10px;
-  width: 300px;
-  height: 600px;
-  background: var(--chrome-black);
-  filter: blur(90px);
-  transform: rotate(70deg);
-  pointer-events: none;
-}
-
 .rivanta-subpage-shell .rivanta-site-nav-wrap { display: contents; }
 .rivanta-subpage-shell .rivanta-site-nav {
   position: relative;
@@ -253,7 +240,6 @@
   }
   .rivanta-site-header .rivanta-site-header-inner .rivanta-site-nav-wrap { display: none; }
   .rivanta-site-header .rivanta-site-header-brand .rivanta-header-logo { width: clamp(150px, 46vw, 200px); }
-  .rivanta-site-header .logo-cover { display: none; }
   .rivanta-site-header .rivanta-site-header-inner .rivanta-site-header-cta {
     display: none;
   }

@@ -1,7 +1,68 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { BrandLogo } from './BrandLogo';
 import MobileNavigation from './MobileNavigation';
 
 export function SiteHeader({ isSubpage = false }) {
+  const pathname = usePathname();
+  const [subpageLogoTone, setSubpageLogoTone] = useState('light');
+
+  useEffect(() => {
+    if (!isSubpage) return;
+
+    let frameId = 0;
+
+    const resolveSubpageLogoTone = () => {
+      if (window.innerWidth <= 1024) {
+        return 'light';
+      }
+
+      const probeY = 58;
+      const hero = document.getElementById('subpage-hero');
+      if (hero) {
+        const heroRect = hero.getBoundingClientRect();
+        if (heroRect.top <= probeY && heroRect.bottom >= probeY) {
+          return 'light';
+        }
+      }
+
+      const footer = document.getElementById('footer-brand');
+      if (footer) {
+        const footerRect = footer.getBoundingClientRect();
+        if (footerRect.top <= probeY && footerRect.bottom >= probeY) {
+          const headline = footer.querySelector('.rivanta-footer-headline');
+          const headlineRect = headline?.getBoundingClientRect();
+          const overTopWhiteFade =
+            headlineRect && (probeY - headlineRect.top) < headlineRect.height * 0.18;
+          return overTopWhiteFade ? 'dark' : 'light';
+        }
+      }
+
+      return 'dark';
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0;
+        const nextTone = resolveSubpageLogoTone();
+        setSubpageLogoTone((prev) => (prev === nextTone ? prev : nextTone));
+      });
+    };
+
+    scheduleUpdate();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    return () => {
+      if (frameId) window.cancelAnimationFrame(frameId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
+  }, [isSubpage, pathname]);
+
   const links = {
     home: '/',
     about: isSubpage ? '/#about' : '#about',
@@ -14,7 +75,6 @@ export function SiteHeader({ isSubpage = false }) {
   return (
     <header
       className={`rivanta-site-header rivanta-has-mobile-menu${isSubpage ? ' is-content-mode' : ''}`}
-      {...(isSubpage ? { 'data-logo-cover-surface': 'dark' } : {})}
       {...(!isSubpage ? { 'data-module': 'scrollspy-nav' } : {})}
       suppressHydrationWarning
     >
@@ -28,10 +88,10 @@ export function SiteHeader({ isSubpage = false }) {
           href={links.home}
           suppressHydrationWarning
         >
-          <BrandLogo placement="header" />
+          <BrandLogo placement="header" tone={isSubpage ? subpageLogoTone : 'light'} />
           <span className="screen-reader-text">Rivanta</span>
         </a>
-        <div className="logo-cover" suppressHydrationWarning></div>
+        {!isSubpage && <div className="logo-cover" suppressHydrationWarning></div>}
         <div className="rivanta-site-nav-wrap" data-mobile-nav-wrap="" suppressHydrationWarning>
           <nav
             aria-label="Primary"
