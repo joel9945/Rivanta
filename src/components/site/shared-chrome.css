@@ -33,6 +33,10 @@
   color: var(--chrome-white);
   font-family: var(--chrome-font);
   line-height: 1.5;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 
 .rivanta-subpage-shell .rivanta-site-header-inner {
@@ -43,7 +47,22 @@
   width: 100%;
   min-height: 84px;
   margin-inline: auto;
-  padding: 32px 5% 0;
+  padding: 26px 5% 8px;
+  transition: padding .25s ease, min-height .25s ease;
+}
+
+@media (min-width: 1025px) {
+  .rivanta-subpage-shell .rivanta-site-header.is-scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: rgba(19, 39, 30, 0.08);
+    box-shadow: 0 4px 20px rgba(19, 39, 30, 0.06);
+  }
+  .rivanta-subpage-shell .rivanta-site-header.is-scrolled .rivanta-site-header-inner {
+    min-height: 76px;
+    padding: 10px 5%;
+  }
 }
 
 .rivanta-subpage-shell .rivanta-site-header-brand {

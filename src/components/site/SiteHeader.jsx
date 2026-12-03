@@ -8,15 +8,22 @@ import MobileNavigation from './MobileNavigation';
 export function SiteHeader({ isSubpage = false }) {
   const pathname = usePathname();
   const [subpageLogoTone, setSubpageLogoTone] = useState('light');
+  const [subpageScrolled, setSubpageScrolled] = useState(false);
 
   useEffect(() => {
     if (!isSubpage) return;
 
     let frameId = 0;
 
-    const resolveSubpageLogoTone = () => {
+    const resolveHeaderState = () => {
+      const scrolled = window.scrollY > 40;
+
       if (window.innerWidth <= 1024) {
-        return 'light';
+        return { tone: 'light', scrolled: false };
+      }
+
+      if (scrolled) {
+        return { tone: 'dark', scrolled: true };
       }
 
       const probeY = 58;
@@ -24,31 +31,20 @@ export function SiteHeader({ isSubpage = false }) {
       if (hero) {
         const heroRect = hero.getBoundingClientRect();
         if (heroRect.top <= probeY && heroRect.bottom >= probeY) {
-          return 'light';
+          return { tone: 'light', scrolled: false };
         }
       }
 
-      const footer = document.getElementById('footer-brand');
-      if (footer) {
-        const footerRect = footer.getBoundingClientRect();
-        if (footerRect.top <= probeY && footerRect.bottom >= probeY) {
-          const headline = footer.querySelector('.rivanta-footer-headline');
-          const headlineRect = headline?.getBoundingClientRect();
-          const overTopWhiteFade =
-            headlineRect && (probeY - headlineRect.top) < headlineRect.height * 0.18;
-          return overTopWhiteFade ? 'dark' : 'light';
-        }
-      }
-
-      return 'dark';
+      return { tone: 'dark', scrolled: false };
     };
 
     const scheduleUpdate = () => {
       if (frameId) return;
       frameId = window.requestAnimationFrame(() => {
         frameId = 0;
-        const nextTone = resolveSubpageLogoTone();
-        setSubpageLogoTone((prev) => (prev === nextTone ? prev : nextTone));
+        const next = resolveHeaderState();
+        setSubpageLogoTone((prev) => (prev === next.tone ? prev : next.tone));
+        setSubpageScrolled((prev) => (prev === next.scrolled ? prev : next.scrolled));
       });
     };
 
@@ -74,7 +70,7 @@ export function SiteHeader({ isSubpage = false }) {
 
   return (
     <header
-      className={`rivanta-site-header rivanta-has-mobile-menu${isSubpage ? ' is-content-mode' : ''}`}
+      className={`rivanta-site-header rivanta-has-mobile-menu${isSubpage ? ' is-content-mode' : ''}${isSubpage && subpageScrolled ? ' is-scrolled' : ''}`}
       {...(!isSubpage ? { 'data-module': 'scrollspy-nav' } : {})}
       suppressHydrationWarning
     >
