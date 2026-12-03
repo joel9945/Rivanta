@@ -89,3 +89,11 @@ When guidelines or skill recommendations conflict, adhere strictly to the follow
 | **React / Next.js implementation** | `vercel-react-best-practices` | Next.js documentation |
 | **Responsive & accessibility audit** | `web-design-guidelines` | `impeccable` |
 | **End-to-end visual verification** | `playwright-cli` | Human visual review |
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

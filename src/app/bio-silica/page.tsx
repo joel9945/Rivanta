@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import SubpageHero from "@/components/SubpageHero";
 import MarqueeText from "@/components/MarqueeText";
@@ -9,36 +10,24 @@ import {
   FileCheck,
 } from "lucide-react";
 
-const MATERIAL_COMPARISONS = [
+const ORIGIN_PILLARS = [
   {
-    parameter: "Raw Material Source",
-    biogenicSilica: "Sustainable agricultural residues (rice husk)",
-    traditionalSilica: "Mined quartz mineral deposits and chemical synthesis",
-    advantage: "Agricultural Rather Than Mined Origin",
+    number: "01",
+    title: "Agricultural Origin",
+    description:
+      "Silica derived from rice husk represents a new route for resource utilisation, linking agricultural output with industrial value creation.",
   },
   {
-    parameter: "Processing Route",
-    biogenicSilica: "Biomass processing, gasification & ash purification",
-    traditionalSilica: "High-temperature sodium silicate fusion and acid precipitation",
-    advantage: "Ash Recovery Production Route",
+    number: "02",
+    title: "Material Engineering",
+    description:
+      "Recovered silica is processed through controlled purification and precipitation to achieve a form suitable for consistent downstream use.",
   },
   {
-    parameter: "Material Characteristics",
-    biogenicSilica: "High-purity Precipitated Silica with high specific surface area",
-    traditionalSilica: "Crystalline quartz or synthetic precipitated matrices",
-    advantage: "Amorphous Silica Quality",
-  },
-  {
-    parameter: "Industrial Applications",
-    biogenicSilica: "Automobile tyres, rubber compounding, coatings & silicon precursors",
-    traditionalSilica: "Dependent on mineral extraction and import logistics",
-    advantage: "Domestic Sourcing for Industry",
-  },
-  {
-    parameter: "Resource Integration",
-    biogenicSilica: "Co-generation of process gas, heat recovery & biochar evaluation",
-    traditionalSilica: "Mineral quarrying with solid tailings management requirements",
-    advantage: "Integrated Resource Recovery",
+    number: "03",
+    title: "Industrial Relevance",
+    description:
+      "The resulting material supports applications across tyres and rubber, coatings, specialty products and advanced formulations.",
   },
 ];
 
@@ -130,56 +119,79 @@ export default function BioSilicaPage() {
         theme="light"
       />
 
-      {/* Material Benchmark Comparison */}
-      <section className="py-12 sm:py-16 md:py-28 lg:py-32 bg-[#f6f8f6]">
+      {/* Precipitated Silica Origin & Possibility */}
+      <section className="py-12 sm:py-16 md:py-24 lg:py-28 bg-[#f6f8f6]">
         <div className="u-container u-container--1 u-container--pad">
-          <div className="max-w-3xl mb-12 md:mb-16">
-            <div className="u-ts--1 mb-4 reveal-up">
-              <span className="indicator-dot"></span>
-              <span>Material Comparison</span>
-            </div>
-            <h2 className="font-sans font-normal text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-[#13271e] reveal-up delay-100">
-              Small beginnings, significant possibilities.
-            </h2>
-            <p className="font-sans text-base md:text-lg text-[#13271e]/80 font-light mt-4 leading-relaxed reveal-up delay-200">
-              What appears to be an ordinary agricultural by-product holds remarkable industrial potential. Rice husk naturally contains silica, which can be recovered and purified into Precipitated Silica to serve industries in India and around the world.
-            </p>
-          </div>
+          <div className="border-b border-[#13271e]/15 pb-12 sm:pb-14 lg:pb-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_auto] gap-y-10 lg:gap-x-6 items-start">
+              {/* Left Narrative Copy */}
+              <div className="lg:col-start-1 lg:col-end-6 lg:row-start-1 pt-1">
+                <div className="u-ts--1 mb-5 reveal-up">
+                  <span className="indicator-dot"></span>
+                  <span>Precipitated Silica</span>
+                </div>
+                <h2 className="font-sans font-normal text-3xl sm:text-4xl md:text-5xl lg:text-[3.15rem] tracking-tight leading-[1.1] text-[#13271e] reveal-up delay-100">
+                  A different origin. A new industrial possibility.
+                </h2>
+                <p className="font-sans text-sm sm:text-base text-[#13271e]/80 font-light mt-5 leading-[1.7] max-w-[46ch] reveal-up delay-200">
+                  Rice husk offers an alternative silica source for advanced industrial applications. Through recovery, purification and controlled precipitation, agricultural residues can be transformed into a functional material for domestic manufacturing and specialty product development.
+                </p>
+              </div>
 
-          {/* Comparison Table */}
-          <div className="overflow-x-auto rounded-3xl bg-white border border-[#13271e]/10 shadow-sm reveal-up delay-250">
-            <table className="w-full text-left border-collapse min-w-[700px]">
-              <thead>
-                <tr className="border-b border-[#13271e]/10 bg-[#f0f4f1] text-[#13271e] font-mono text-xs uppercase tracking-wider">
-                  <th className="p-6">Parameter</th>
-                  <th className="p-6 text-[#e06425] font-semibold">
-                    Rivanta Precipitated Silica
-                  </th>
-                  <th className="p-6 text-[#13271e]/70">
-                    Conventional Industrial Silica
-                  </th>
-                  <th className="p-6 text-[#2d7a54]">Strategic Value</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#13271e]/8 font-sans text-sm">
-                {MATERIAL_COMPARISONS.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-[#f6f8f6] transition-colors">
-                    <td className="p-6 font-medium text-[#13271e] font-mono text-xs uppercase tracking-wider">
-                      {row.parameter}
-                    </td>
-                    <td className="p-6 text-[#13271e] font-medium bg-[#fae9dc]/20">
-                      {row.biogenicSilica}
-                    </td>
-                    <td className="p-6 text-[#13271e]/70">
-                      {row.traditionalSilica}
-                    </td>
-                    <td className="p-6 font-mono text-xs font-semibold text-[#2d7a54]">
-                      {row.advantage}
-                    </td>
-                  </tr>
+              {/* Right Diagonal Split Visuals */}
+              <div className="lg:col-start-6 lg:col-end-13 lg:row-start-1 lg:row-end-3 relative w-full reveal-up delay-150">
+                <div className="relative w-full h-[220px] sm:h-[290px] lg:h-[395px] xl:h-[430px] [--slant-1:52px] lg:[--slant-1:120px] [--slant-2:68px] lg:[--slant-2:192px] [--seam:58%] lg:[--seam:56%] [--gap:10px] lg:[--gap:14px]">
+                  <div
+                    className="absolute top-0 left-0 lg:left-[3%] xl:left-[4%] h-[76%] lg:h-[232px] xl:h-[252px] w-[58%] lg:w-[53%] xl:w-[52%] overflow-hidden"
+                    style={{
+                      clipPath:
+                        "polygon(var(--slant-1) 0, 100% 0, calc(100% - var(--slant-1)) 100%, 0 100%)",
+                    }}
+                  >
+                    <Image
+                      src="/Golden Rice Husk Texture.png"
+                      alt="Golden rice husk agricultural residue raw material"
+                      fill
+                      sizes="(max-width: 1024px) 58vw, 38vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div
+                    className="absolute top-0 right-0 h-full lg:h-[372px] xl:h-[404px] overflow-hidden"
+                    style={{
+                      left: "calc(var(--seam) + var(--gap) - var(--slant-2))",
+                      clipPath:
+                        "polygon(var(--slant-2) 0, 100% 0, 100% 100%, 0 100%)",
+                    }}
+                  >
+                    <Image
+                      src="/White Powder in Glass Petri Dish.png"
+                      alt="High-purity precipitated silica white powder in glass petri dish"
+                      fill
+                      sizes="(max-width: 1024px) 58vw, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Three Numbered Pillars */}
+              <div className="lg:col-start-1 lg:col-end-8 lg:row-start-2 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-7 xl:gap-9 pt-2 lg:pt-6 reveal-up delay-250">
+                {ORIGIN_PILLARS.map((pillar) => (
+                  <div key={pillar.number} className="space-y-2.5">
+                    <span className="block font-sans text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-[#e06425] leading-none">
+                      {pillar.number}
+                    </span>
+                    <h3 className="font-sans font-medium text-lg xl:text-xl tracking-tight normal-case text-[#13271e] leading-snug">
+                      {pillar.title}
+                    </h3>
+                    <p className="font-sans text-xs sm:text-[13px] xl:text-sm text-[#13271e]/75 font-light leading-relaxed">
+                      {pillar.description}
+                    </p>
+                  </div>
                 ))}
-              </tbody>
-            </table>
+              </div>
+            </div>
           </div>
         </div>
       </section>
