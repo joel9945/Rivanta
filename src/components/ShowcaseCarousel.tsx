@@ -103,7 +103,7 @@ export default function ShowcaseCarousel({
                       onClick={() => {
                         if (!isCenter) setActiveIndex(itemIndex);
                       }}
-                      className={`grid grid-cols-1 md:grid-cols-2 w-full h-full min-h-[430px] sm:min-h-[450px] lg:min-h-[475px] overflow-hidden shadow-2xl transition-all duration-300 ${
+                      className={`grid grid-cols-1 md:grid-cols-2 w-full h-full min-h-[380px] sm:min-h-[400px] lg:min-h-[420px] overflow-hidden shadow-2xl transition-all duration-300 ${
                         isCenter
                           ? "bg-white text-[#13271e]"
                           : "bg-[#151817]/95 text-white/80 opacity-65 hover:opacity-90 cursor-pointer"
@@ -142,30 +142,18 @@ export default function ShowcaseCarousel({
                           </p>
                         </div>
 
-                        <div className="w-full pt-6 mt-auto">
+                        <div
+                          className={`w-full pt-4 mt-auto border-t ${
+                            isCenter ? "border-[#13271e]/10" : "border-white/10"
+                          }`}
+                        >
                           <p
-                            className={`font-sans text-sm font-bold italic ${
-                              isCenter ? "text-[#13271e]" : "text-white/85"
+                            className={`font-sans text-sm font-medium ${
+                              isCenter ? "text-[#13271e]/75" : "text-white/75"
                             }`}
                           >
                             {item.meta}
                           </p>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              if (isCenter) {
-                                nextSlide();
-                              } else {
-                                setActiveIndex(itemIndex);
-                              }
-                            }}
-                            className="mt-3 w-full sm:w-auto min-w-[168px] inline-flex items-center justify-center bg-[#f28c38] hover:bg-[#e07926] text-[#111111] font-sans text-xs font-semibold uppercase tracking-wider px-5 py-3 rounded-sm transition-colors cursor-pointer"
-                          >
-                            {isCenter
-                              ? `Next: ${items[(itemIndex + 1) % count].title}`
-                              : `View ${item.title}`}
-                          </button>
                         </div>
                       </div>
 
