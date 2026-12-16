@@ -53,34 +53,34 @@ const jsonLd = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "How can industrial partners inquire about Precipitated Silica?",
+          name: "How can industrial buyers engage regarding Precipitated Silica?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Industrial procurement and technical teams in tyres, rubber compounding, and specialty coatings can request material specification summaries and discuss technical feasibility. Submit your inquiry selecting 'Precipitated Silica' along with application requirements.",
+            text: "Industrial procurement and technical teams in tyres, rubber compounding, and coatings can select 'Precipitated Silica' in the inquiry desk to initiate formal discussions around prospective supply requirements and material evaluation.",
           },
         },
         {
           "@type": "Question",
-          name: "What commercial structures are used for EDSP / EOCM renewable gas off-take?",
+          name: "What partnership discussions apply to EDSP / EOCM renewable gas?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Commercial off-take discussions for planned facilities are structured around long-term agreements with clean mobility consumers, gas distribution networks, and industrial buyers, with delivery evaluated via regional pipeline interconnection or mobile cascade logistics.",
+            text: "Rivanta welcomes exploratory dialogue with clean mobility operators, gas distribution entities, and industrial fuel users regarding prospective long-term off-take as project planning progresses.",
           },
         },
         {
           "@type": "Question",
-          name: "How can regional millers and Farmer Producer Organizations (FPOs) partner with Rivanta?",
+          name: "How can technology providers engage on Sustainable Aviation Fuel?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "We develop multi-year biomass aggregation frameworks offering structured pricing, organized regional collection, and verified moisture testing to support dependable secondary value for agricultural communities.",
+            text: "Engineering licensors, refining groups, and aviation stakeholders can select 'Sustainable Aviation Fuel' above to initiate strategic and technical feasibility discussions.",
           },
         },
         {
           "@type": "Question",
-          name: "Are technical specifications available for industrial partners?",
+          name: "How do regional paddy millers and Farmer Producer Organizations (FPOs) connect?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Preliminary material specification summaries and physical property profiles are shared with qualified industrial partners under formal technical review.",
+            text: "Regional paddy mills, rural aggregators, and FPOs interested in structured crop-residue sourcing may select 'Feedstock Sourcing & Logistics' or write directly to support@rivantagreen.com.",
           },
         },
       ],
