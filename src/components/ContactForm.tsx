@@ -11,7 +11,7 @@ export default function ContactForm() {
     name: "",
     email: "",
     org: "",
-    sector: "Advanced Materials & Biogenic Silica",
+    sector: "Precipitated Silica",
     message: "",
     honeypot: "",
   });
@@ -29,7 +29,7 @@ export default function ContactForm() {
           name: "",
           email: "",
           org: "",
-          sector: "Advanced Materials & Biogenic Silica",
+          sector: "Precipitated Silica",
           message: "",
           honeypot: "",
         });
@@ -193,13 +193,13 @@ export default function ContactForm() {
             }
             className="w-full px-4 py-2.5 rounded-xl bg-[#f6f8f6] border border-[#13271e]/10 text-sm focus:outline-none focus:border-[#e06425] transition-colors cursor-pointer"
           >
-            <option>Precipitated Silica</option>
-            <option>EDSP / EOCM (Renewable Gas)</option>
-            <option>Sustainable Aviation Fuels (SAF)</option>
-            <option>Feedstock Sourcing & Logistics</option>
-            <option>Renewable Energy & Infrastructure</option>
-            <option>Strategic Partnerships & Development</option>
-            <option>General Corporate Engagement</option>
+            <option value="Precipitated Silica">Precipitated Silica</option>
+            <option value="EDSP / EOCM (Renewable Gas)">EDSP / EOCM (Renewable Gas)</option>
+            <option value="Sustainable Aviation Fuels (SAF)">Sustainable Aviation Fuel</option>
+            <option value="Feedstock Sourcing & Logistics">Feedstock Sourcing & Logistics</option>
+            <option value="Renewable Energy & Infrastructure">Renewable Energy & Infrastructure</option>
+            <option value="Strategic Partnerships & Development">Strategic Partnerships & Development</option>
+            <option value="General Corporate Engagement">General Corporate Engagement</option>
           </select>
         </div>
       </div>
@@ -226,7 +226,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-4 rounded-xl bg-[#13271e] hover:bg-[#e06425] disabled:opacity-60 text-white font-mono text-xs uppercase tracking-wider font-medium flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
+        className="w-full py-4 rounded-xl bg-[#132c21] hover:bg-[#e06425] disabled:opacity-60 text-white font-mono text-xs uppercase tracking-wider font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
       >
         {isSubmitting ? (
           <>
