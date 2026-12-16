@@ -12,19 +12,19 @@ const ORIGIN_PILLARS = [
     number: "01",
     title: "Raw Material",
     description:
-      "Rice husk comes straight from regional paddy mills, giving us a steady, renewable raw material source without mining.",
+      "Sourced directly from regional paddy mills, rice husk provides a dependable, non-mined silica feedstock integrated into local agricultural supply chains.",
   },
   {
     number: "02",
     title: "Material Processing",
     description:
-      "We clean the ash left after heating, filter out impurities, and dry it into a uniform, fine white silica powder.",
+      "Silica-rich ash recovered from thermal conversion is dissolved, clarified through staged filtration, precipitated, and dried into a uniform amorphous powder.",
   },
   {
     number: "03",
     title: "Industrial Applications",
     description:
-      "The finished silica goes into making stronger tyres, rubber goods, paints, coatings, and everyday chemical products.",
+      "Suited as a reinforcing and functional material across tyre treads, technical rubber goods, industrial coatings, and specialty chemical products.",
   },
 ];
 
@@ -32,52 +32,52 @@ const PROCESS_STAGES: ProcessStage[] = [
   {
     step: "01",
     title: "Rice Husk",
-    summary: "Collecting clean husk from rice mills and checking moisture.",
+    summary: "Sourcing, screening, and moisture grading of rice husk feedstock.",
     detail:
-      "We source fresh rice husk from nearby rice mills, screen out dust, and check moisture levels before processing begins.",
+      "Rice husk procured from regional milling networks is screened for foreign matter and graded for moisture content to ensure stable thermal processing.",
     image: "/Golden Rice Husk Texture.png",
     alt: "Rice husk agricultural feedstock",
-    meta: "Feedstock Supply",
+    meta: "Feedstock Preparation",
   },
   {
     step: "02",
     title: "Thermal Recovery",
-    summary: "Heating the husk to recover silica ash and energy.",
+    summary: "Controlled thermal processing yielding silica-rich ash and heat.",
     detail:
-      "Controlled burning removes plant matter while leaving behind silica-rich ash, and the heat produced is recovered for plant use.",
+      "Controlled thermal conversion burns off organic biomass to produce amorphous silica ash while capturing process heat for downstream plant utilities.",
     image: "/images/bio-silica/process-recovery.jpg",
     alt: "Stainless steel biomass thermal recovery reactor vessel",
-    meta: "Heat & Ash Recovery",
+    meta: "Thermal & Energy Recovery",
   },
   {
     step: "03",
     title: "Purification",
-    summary: "Washing the ash and filtering out unwanted minerals.",
+    summary: "Alkaline digestion of ash followed by multi-stage filtration.",
     detail:
-      "Silica is separated from the ash and passed through multi-stage filters so only clean liquid silicate moves forward.",
+      "Silica is extracted into an alkaline silicate solution and clarified through multi-stage filtration to remove trace carbon and mineral impurities.",
     image: "/images/bio-silica/process-purification.jpg",
     alt: "Stainless steel chemical purification and filtration columns",
-    meta: "Cleaning & Filtering",
+    meta: "Extraction & Filtration",
   },
   {
     step: "04",
     title: "Precipitated Silica",
-    summary: "Forming fine white silica powder and drying it evenly.",
+    summary: "Controlled acid precipitation, washing, and drying.",
     detail:
-      "Careful mixing turns the purified liquid back into soft white silica particles, which are washed clean and dried into finished powder.",
+      "Controlled reaction parameters precipitate amorphous silica with consistent particle structure, followed by multi-step washing and drying.",
     image: "/White Powder in Glass Petri Dish.png",
     alt: "Purified white precipitated silica powder",
-    meta: "Powder Making",
+    meta: "Precipitation & Drying",
   },
   {
     step: "05",
     title: "Bulk Dispatch",
-    summary: "Checking every batch and packing it for industrial buyers.",
+    summary: "Batch quality inspection, bulk packaging, and dispatch.",
     detail:
-      "Finished batches are tested for dryness and consistency before bulk packing and delivery to tyre, rubber, and paint makers.",
+      "Finished batches are checked for moisture and physical uniformity prior to bulk packaging and dispatch to tyre, rubber, and chemical manufacturers.",
     image: "/images/Silica Processing Tower at Sunset.png",
     alt: "Industrial silica processing facility and storage infrastructure",
-    meta: "Quality & Delivery",
+    meta: "Quality Assurance & Logistics",
   },
 ];
 
@@ -85,7 +85,7 @@ const APPLICATION_CARDS = [
   {
     title: "Tyres & Rubber",
     description:
-      "Used in car and truck tyres as well as industrial rubber to improve road grip, strength, and wear life.",
+      "Used as a reinforcing filler in passenger and commercial tyre treads and technical rubber components to enhance wet grip, tear strength, and wear resistance.",
     image: "/images/bio-silica/app-tyres-rubber.jpg",
     alt: "Automotive tyre tread rubber reinforced with precipitated silica",
     spanClass: "lg:col-span-7",
@@ -93,7 +93,7 @@ const APPLICATION_CARDS = [
   {
     title: "Coatings",
     description:
-      "Mixed into paints and protective coatings to control thickness, prevent settling, and give a smooth finish.",
+      "Functions as a matting and thickening additive in industrial coatings and architectural paints to regulate viscosity, gloss control, and anti-settling stability.",
     image: "/images/bio-silica/app-coatings.jpg",
     alt: "Smooth architectural coating applied with paint roller",
     spanClass: "lg:col-span-5",
@@ -101,7 +101,7 @@ const APPLICATION_CARDS = [
   {
     title: "Specialty Products",
     description:
-      "Keeps industrial powders free-flowing and helps bind sealants, adhesives, and specialty mixes.",
+      "Serves as a free-flow, carrier, and viscosity control agent across industrial sealants, adhesives, and specialty chemical mixes.",
     image: "/images/bio-silica/app-specialty-products.jpg",
     alt: "Specialty industrial sealant formulated with precipitated silica",
     spanClass: "lg:col-span-5",
@@ -109,7 +109,7 @@ const APPLICATION_CARDS = [
   {
     title: "Advanced Industrial Materials",
     description:
-      "Supports heavy rubber parts and building materials today, while our team explores cleaner silicon uses for solar panels and electronics.",
+      "Supports heavy industrial rubber goods and construction additives, alongside ongoing R&D evaluating purified silicon pathways for solar and electronics.",
     image: "/images/bio-silica/app-advanced-materials.jpg",
     alt: "Vulcanised rubber and industrial composite materials",
     spanClass: "lg:col-span-7",
@@ -126,7 +126,7 @@ export default function BioSilicaPage() {
         refined
         title="The Building Blocks of Technology:"
         highlightedText="Precipitated Silica."
-        description="Making precipitated silica from rice husk ash for Indian industry, while exploring cleaner silicon materials for future technology."
+        description="Developing industrial-grade precipitated silica from rice husk ash for Indian manufacturing, alongside ongoing research into purified silicon materials."
         imageSrc="/images/bio-silica-lab.jpg"
         breadcrumbs={[
           { label: "Our Businesses", href: "/#businesses" },
@@ -145,10 +145,10 @@ export default function BioSilicaPage() {
             {/* Left Narrative Copy */}
             <div className="lg:col-span-5">
               <h2 className="font-sans font-normal text-3xl sm:text-4xl md:text-5xl lg:text-[3.1rem] tracking-tight leading-[1.1] text-[#13271e] reveal-up">
-                Precipitated silica made from rice husk.
+                Precipitated silica recovered from rice husk.
               </h2>
               <p className="font-sans text-sm sm:text-base text-[#13271e]/85 font-normal mt-5 leading-[1.7] max-w-[44ch] reveal-up delay-150">
-                Rice husk naturally holds useful silica inside its outer shell. By heating the husk, cleaning the ash, and refining the powder, we turn farm leftovers into reliable industrial silica right here in India.
+                Rice husk provides a reliable non-mineral source of silica. Through controlled thermal recovery, chemical purification, and precipitation, this agricultural residue is converted into industrial-grade precipitated silica for domestic manufacturing.
               </p>
             </div>
 
@@ -222,7 +222,7 @@ export default function BioSilicaPage() {
                 Applications
               </h2>
               <p className="font-sans text-sm sm:text-base text-[#13271e]/85 font-normal mt-4 leading-relaxed reveal-up delay-100">
-                Clean, locally made silica tailored for Indian factories across tyres, rubber, paints, and specialty products.
+                Industrial precipitated silica prepared to meet commercial performance standards across rubber compounding, coatings, and specialty manufacturing.
               </p>
             </div>
 
