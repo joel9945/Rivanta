@@ -71,10 +71,10 @@ export default async function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/saf"
+                    href="/sustainable-aviation-fuel"
                     className="hover:text-[#ea6e2d] transition-colors"
                   >
-                    Sustainable Aviation Fuels
+                    Sustainable Aviation Fuel
                   </Link>
                 </li>
                 <li>

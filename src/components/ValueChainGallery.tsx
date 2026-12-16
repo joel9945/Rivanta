@@ -59,7 +59,7 @@ const SLIDES: GallerySlide[] = [
     desc: "Evaluating emerging technology partnerships and sustainable aviation fuel (SAF) pathways to participate in long-term transport decarbonization.",
     short: "Sustainable aviation",
     img: "/images/gallery/05-future-fuels.jpg",
-    href: "/saf",
+    href: "/sustainable-aviation-fuel",
   },
   {
     id: "06",

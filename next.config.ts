@@ -55,6 +55,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/saf",
+        destination: "/sustainable-aviation-fuel",
+        permanent: true,
+      },
+      {
         source: "/cbg",
         destination: "/edsp-eocm",
         permanent: true,

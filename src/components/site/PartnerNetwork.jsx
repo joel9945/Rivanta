@@ -12,9 +12,9 @@ export function PartnerNetwork() {
               </a>
             </li>
             <li className="rivanta-partners-item">
-              <a aria-label="Explore SAF" className="rivanta-partners-logo-link" href="#case-studies">
+              <a aria-label="Explore Sustainable Aviation Fuel" className="rivanta-partners-logo-link" href="#case-studies">
                 <svg aria-hidden="true" focusable="false" viewBox="15 10 65 75" width="30" height="30" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M47.5 15C44 15 42 20 42 25V38L19 52V59L42 51V66L33 73V79L47.5 75L62 79V73L53 66V51L76 59V52L53 38V25C53 20 51 15 47.5 15Z" /></g></svg>
-                <span>SAF</span>
+                <span>Sustainable Aviation Fuel</span>
               </a>
             </li>
             <li className="rivanta-partners-item">

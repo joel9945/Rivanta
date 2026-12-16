@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sustainable Aviation Fuel (SAF) — Strategic Pathways & Aviation Decarbonization",
+  title: "Sustainable Aviation Fuel — Strategic Pathways & Clean Aviation Fuels | Rivanta Green",
   description:
     "Exploring sustainable aviation fuel opportunities through technology evaluation and prospective industrial collaboration.",
   alternates: {
-    canonical: "https://www.rivantagreen.com/saf",
+    canonical: "https://www.rivantagreen.com/sustainable-aviation-fuel",
   },
   openGraph: {
-    title: "Sustainable Aviation Fuel (SAF) Development | Rivanta Green",
+    title: "Sustainable Aviation Fuel Development | Rivanta Green",
     description:
       "Exploring sustainable aviation fuel opportunities through technology evaluation and prospective industrial collaboration.",
-    url: "https://www.rivantagreen.com/saf",
+    url: "https://www.rivantagreen.com/sustainable-aviation-fuel",
     images: [
       {
         url: "/images/og-rivanta.jpg",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sustainable Aviation Fuel (SAF) Development | Rivanta Green",
+    title: "Sustainable Aviation Fuel Development | Rivanta Green",
     description:
       "Exploring sustainable aviation fuel opportunities through technology evaluation and prospective industrial collaboration.",
     images: ["/images/og-rivanta.jpg"],
@@ -35,9 +35,9 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://www.rivantagreen.com/saf#webpage",
-      url: "https://www.rivantagreen.com/saf",
-      name: "Sustainable Aviation Fuel (SAF) — Strategic Pathways & Aviation Decarbonization",
+      "@id": "https://www.rivantagreen.com/sustainable-aviation-fuel#webpage",
+      url: "https://www.rivantagreen.com/sustainable-aviation-fuel",
+      name: "Sustainable Aviation Fuel — Strategic Pathways & Aviation Decarbonization",
       description:
         "Evaluating drop-in sustainable aviation fuel development pathways and industrial partnerships to support long-term decarbonization.",
       isPartOf: {
@@ -49,7 +49,7 @@ const jsonLd = {
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://www.rivantagreen.com/saf#breadcrumb",
+      "@id": "https://www.rivantagreen.com/sustainable-aviation-fuel#breadcrumb",
       itemListElement: [
         {
           "@type": "ListItem",
@@ -60,8 +60,8 @@ const jsonLd = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Sustainable Aviation Fuels",
-          item: "https://www.rivantagreen.com/saf",
+          name: "Sustainable Aviation Fuel",
+          item: "https://www.rivantagreen.com/sustainable-aviation-fuel",
         },
       ],
     },

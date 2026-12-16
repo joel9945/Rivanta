@@ -13,7 +13,7 @@ interface SiteShellProps {
 export default function SiteShell({ children, header, footer }: SiteShellProps) {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
-  const activeSection = ["/bio-silica", "/saf", "/edsp-eocm"].includes(pathname)
+  const activeSection = ["/bio-silica", "/sustainable-aviation-fuel", "/saf", "/edsp-eocm"].includes(pathname)
     ? "products"
     : ["/feedstock", "/projects", "/sustainability"].includes(pathname)
       ? "ecosystem"

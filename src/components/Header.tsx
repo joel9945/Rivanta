@@ -187,6 +187,7 @@ export default function Header({ onOpenPartnerModal }: HeaderProps = {}) {
   const isBusinessesActive =
     pathname?.startsWith("/bio-silica") ||
     pathname?.startsWith("/edsp-eocm") ||
+    pathname?.startsWith("/sustainable-aviation-fuel") ||
     pathname?.startsWith("/saf") ||
     pathname?.startsWith("/feedstock");
 
@@ -336,16 +337,16 @@ export default function Header({ onOpenPartnerModal }: HeaderProps = {}) {
                       </Link>
 
                       <Link
-                        href="/saf"
+                        href="/sustainable-aviation-fuel"
                         onClick={() => setActiveDropdown(null)}
                         className={`group flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all duration-150 ${
-                          pathname === "/saf"
+                          pathname === "/sustainable-aviation-fuel" || pathname === "/saf"
                             ? "bg-[#e1e4de]/70 text-[#13271e]"
                             : "text-[#13271e] hover:bg-[#13271e]/[0.04] hover:text-[#e06425]"
                         }`}
                       >
                         <span className="font-sans text-[13px] font-medium tracking-tight">
-                          Sustainable Aviation Fuels (SAF)
+                          Sustainable Aviation Fuel
                         </span>
                         <ArrowUpRight className="w-3.5 h-3.5 opacity-30 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-[#e06425]" />
                       </Link>
@@ -608,7 +609,7 @@ export default function Header({ onOpenPartnerModal }: HeaderProps = {}) {
                 {[
                   { label: "Precipitated Silica", href: "/bio-silica" },
                   { label: "EDSP / EOCM (Renewable Gas)", href: "/edsp-eocm" },
-                  { label: "Sustainable Aviation Fuels (SAF)", href: "/saf" },
+                  { label: "Sustainable Aviation Fuel", href: "/sustainable-aviation-fuel" },
                   { label: "Circular Feedstock & Recovery", href: "/feedstock" },
                 ].map((item) => {
                   const isActive = pathname === item.href;
