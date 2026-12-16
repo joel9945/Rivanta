@@ -56,10 +56,9 @@ export function FooterBrand({ isSubpage = false }) {
               <a className="rivanta-footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=B-29%2C+3rd+Floor%2C+Kasturba+Nagar%2C+Next+to+Lake+City+Hospital%2C+Chetak+Bridge%2C+Bhopal%2C+Madhya+Pradesh+462023%2C+India" target="_blank" rel="noopener noreferrer">View on map</a>
             </div>
             <div className="rivanta-footer-column rivanta-footer-office">
-              <h3>Registered Office</h3>
-              <address>E4/271 Arera Colony, Huzur,<br/>Bhopal, Madhya Pradesh,<br/>462016 - India.</address>
-              <a className="rivanta-footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=E4%2F271+Arera+Colony%2C+Huzur%2C+Bhopal%2C+Madhya+Pradesh+462016%2C+India" target="_blank" rel="noopener noreferrer">View on map</a>
-              <div className="rivanta-footer-support"><p>Partner support</p><a href="mailto:support@rivantagreen.com">support@rivantagreen.com</a></div>
+              <h3>Partner Support</h3>
+              <div className="rivanta-footer-support" style={{ marginTop: 0 }}><p>Operations &amp; Sourcing</p><a href="mailto:support@rivantagreen.com">support@rivantagreen.com</a></div>
+              <div className="rivanta-footer-support"><p>Working Hours</p><span style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9em' }}>Mon – Sat, 09:30 – 18:30 IST</span></div>
             </div>
           </div>
           <div className="rivanta-footer-bottom">

@@ -20,10 +20,6 @@ export function PartnerDirectory() {
 <h4>Corporate Office</h4>
 <address>B-29, 3rd Floor, Kasturba Nagar,<br/>Next to Lake City Hospital, Chetak Bridge,<br/>Bhopal, Madhya Pradesh, 462023 - India.</address>
 </div>
-<div className="rivanta-contact-office">
-<h4>Registered Office</h4>
-<address>E4/271 Arera Colony, Huzur,<br/>Bhopal, Madhya Pradesh, 462016 - India.</address>
-</div>
 </div>
 <div className="rivanta-corporate-desk">
 <h4>Direct Corporate Desk</h4>

@@ -230,8 +230,8 @@ export default async function Footer() {
           </div>
         </div>
 
-        {/* Registered Office & Coordinates Bar */}
-        <div className="py-8 sm:py-10 border-b border-white/10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-xs text-white/70">
+        {/* Office & Coordinates Bar */}
+        <div className="py-8 sm:py-10 border-b border-white/10 grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-white/70">
           {/* Corporate & Operations Office */}
           <div className="space-y-2">
             <div className="font-mono uppercase tracking-wider text-[#f9a65c] font-semibold text-[11px]">
@@ -246,18 +246,6 @@ export default async function Footer() {
               Next to Lake City Hospital, Chetak Bridge,
               <br />
               Bhopal, Madhya Pradesh, 462023 - India.
-            </p>
-          </div>
-
-          {/* Registered Office (MCA) */}
-          <div className="space-y-2">
-            <div className="font-mono uppercase tracking-wider text-[#f9a65c] font-semibold text-[11px]">
-              Registered Office
-            </div>
-            <p className="font-light leading-relaxed text-white/75 pt-1">
-              E4/271 Arera Colony, Huzur,
-              <br />
-              Bhopal, Madhya Pradesh, 462016 - India.
             </p>
           </div>
 

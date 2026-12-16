@@ -16,23 +16,11 @@ const OFFICES = [
     ],
     phone: "0755 427 0755",
     phoneTel: "+917554270755",
+    mobile: "+91 98930 13735",
+    mobileTel: "+919893013735",
     email: "info@rivantagreen.com",
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=B-29%2C+3rd+Floor%2C+Kasturba+Nagar%2C+Next+to+Lake+City+Hospital%2C+Chetak+Bridge%2C+Bhopal%2C+Madhya+Pradesh+462023%2C+India",
-  },
-  {
-    code: "02",
-    label: "Registered Office",
-    entity: "Rivanta Green Innovative Ventures Private Limited",
-    lines: [
-      "E4/271 Arera Colony, Huzur,",
-      "Bhopal, Madhya Pradesh 462016, India",
-    ],
-    phone: "+91 98930 13735",
-    phoneTel: "+919893013735",
-    email: "support@rivantagreen.com",
-    mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=E4%2F271+Arera+Colony%2C+Huzur%2C+Bhopal%2C+Madhya+Pradesh+462016%2C+India",
   },
 ];
 
@@ -150,19 +138,19 @@ export default function ContactPage() {
       >
         <div className="u-container u-container--1 u-container--pad">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Left Column: Clean Offices Directory & Campus Visual */}
+            {/* Left Column: Corporate Office Directory & Campus Visual */}
             <div className="lg:col-span-5 space-y-8">
               <div>
                 <h2 className="font-sans font-normal text-3xl sm:text-4xl tracking-tight leading-[1.12] text-[#13271e] reveal-up">
-                  Offices in Bhopal, Madhya Pradesh.
+                  Corporate Office in Bhopal.
                 </h2>
                 <p className="font-sans text-sm sm:text-base text-[#13271e]/75 font-normal mt-3 leading-relaxed max-w-[42ch]">
                   Direct corporate correspondence and regional coordination
-                  operate through our offices in Bhopal.
+                  operate from our office in Bhopal.
                 </p>
               </div>
 
-              <div className="border-t border-[#13271e]/12 divide-y divide-[#13271e]/12">
+              <div className="border-y border-[#13271e]/12">
                 {OFFICES.map((office) => (
                   <div key={office.code} className="py-6 space-y-3">
                     <div className="flex items-baseline gap-3">
@@ -187,6 +175,13 @@ export default function ContactPage() {
                           className="text-[#13271e] hover:text-[#e06425] transition-colors"
                         >
                           {office.phone}
+                        </a>
+                        <span className="text-[#13271e]/25">•</span>
+                        <a
+                          href={`tel:${office.mobileTel}`}
+                          className="text-[#13271e] hover:text-[#e06425] transition-colors"
+                        >
+                          {office.mobile}
                         </a>
                         <span className="text-[#13271e]/25">•</span>
                         <a

@@ -129,10 +129,11 @@ const structuredData = {
       },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "E4/271 Arera Colony, Huzur",
+        streetAddress:
+          "B-29, 3rd Floor, Kasturba Nagar, Next to Lake City Hospital, Chetak Bridge",
         addressLocality: "Bhopal",
         addressRegion: "Madhya Pradesh",
-        postalCode: "462016",
+        postalCode: "462023",
         addressCountry: "IN",
       },
       location: [
