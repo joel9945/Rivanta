@@ -170,10 +170,18 @@ export default async function Footer() {
               <ul className="space-y-3 font-sans font-light text-white/80 text-xs sm:text-sm">
                 <li>
                   <a
-                    href="tel:+919893015375"
+                    href="tel:+917554270755"
                     className="hover:text-[#ea6e2d] transition-colors"
                   >
-                    +91 98930 15375
+                    0755 427 0755
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="tel:+919893013735"
+                    className="hover:text-[#ea6e2d] transition-colors"
+                  >
+                    +91 98930 13735
                   </a>
                 </li>
                 <li>
@@ -261,14 +269,23 @@ export default async function Footer() {
             <div className="space-y-1.5 font-sans">
               <div>
                 <span className="text-white/50 font-mono text-[11px] block">
-                  Direct Line:
+                  Direct Lines:
                 </span>
-                <a
-                  href="tel:+919893015375"
-                  className="text-white hover:text-[#f9a65c] transition-colors font-medium text-sm"
-                >
-                  +91 98930 15375
-                </a>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <a
+                    href="tel:+917554270755"
+                    className="text-white hover:text-[#f9a65c] transition-colors font-medium text-sm"
+                  >
+                    0755 427 0755
+                  </a>
+                  <span className="text-white/30 text-xs">/</span>
+                  <a
+                    href="tel:+919893013735"
+                    className="text-white hover:text-[#f9a65c] transition-colors font-medium text-sm"
+                  >
+                    +91 98930 13735
+                  </a>
+                </div>
               </div>
               <div>
                 <span className="text-white/50 font-mono text-[11px] block">

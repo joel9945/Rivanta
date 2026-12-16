@@ -312,7 +312,7 @@ export default function ContactModal() {
                     type="tel"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="+91 98930 15375"
+                    placeholder="+91 98930 13735"
                     style={{
                       width: '100%',
                       padding: '0.75rem 1rem',
@@ -418,7 +418,7 @@ export default function ContactModal() {
                   Submit Inquiry
                 </button>
                 <span style={{ fontSize: '0.75rem', color: '#888888' }}>
-                  Direct desk: +91 98930 15375
+                  Direct desk: 0755 427 0755 | +91 98930 13735
                 </span>
               </div>
             </form>
@@ -491,7 +491,7 @@ export default function ContactModal() {
             </div>
 
             <p style={{ fontSize: '0.75rem', color: '#888888', margin: 0 }}>
-              Corporate Desk: info@rivantagreen.com | +91 98930 15375
+              Corporate Desk: info@rivantagreen.com | 0755 427 0755 | +91 98930 13735
             </p>
           </div>
         )}

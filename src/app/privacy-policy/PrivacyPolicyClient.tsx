@@ -368,11 +368,18 @@ export default function PrivacyPolicyClient() {
                     <span className="truncate">info@rivantagreen.com</span>
                   </a>
                   <a
-                    href="tel:+919893025375"
+                    href="tel:+917554270755"
                     className="flex items-center gap-2 text-white/90 hover:text-[#f9a65c] transition-colors py-1"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#ea6e2d] flex-shrink-0" />
-                    <span>+91 98930 25375</span>
+                    <span>0755 427 0755</span>
+                  </a>
+                  <a
+                    href="tel:+919893013735"
+                    className="flex items-center gap-2 text-white/90 hover:text-[#f9a65c] transition-colors py-1"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#ea6e2d] flex-shrink-0" />
+                    <span>+91 98930 13735</span>
                   </a>
                 </div>
               </div>
@@ -938,8 +945,12 @@ function renderSectionBody(id: string) {
                   <Phone className="w-4 h-4 text-[#e06425] flex-shrink-0" />
                   <div>
                     <span className="font-medium text-[#13271e]">Telephone: </span>
-                    <a href="tel:+919893025375" className="text-[#13271e] hover:text-[#e06425]">
-                      +91 98930 25375
+                    <a href="tel:+917554270755" className="text-[#13271e] hover:text-[#e06425]">
+                      0755 427 0755
+                    </a>
+                    <span className="text-[#13271e]/40 mx-1.5">/</span>
+                    <a href="tel:+919893013735" className="text-[#13271e] hover:text-[#e06425]">
+                      +91 98930 13735
                     </a>
                   </div>
                 </div>

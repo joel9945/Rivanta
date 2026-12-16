@@ -24,8 +24,8 @@ const OFFICES = [
       "Next to Lake City Hospital, Chetak Bridge,",
       "Bhopal, Madhya Pradesh, 462023 - India.",
     ],
-    phone: "+91 98930 15375",
-    phoneTel: "+919893015375",
+    phone: "0755 427 0755",
+    phoneTel: "+917554270755",
     email: "info@rivantagreen.com",
     website: "www.rivantagreen.com",
     webUrl: "https://www.rivantagreen.com",
@@ -37,8 +37,8 @@ const OFFICES = [
       "E4/271 Arera Colony, Huzur,",
       "Bhopal, Madhya Pradesh, 462016 - India.",
     ],
-    phone: "+91 98930 15375",
-    phoneTel: "+919893015375",
+    phone: "+91 98930 13735",
+    phoneTel: "+919893013735",
     email: "support@rivantagreen.com",
     website: "www.rivantagreen.com",
     webUrl: "https://www.rivantagreen.com",
@@ -50,13 +50,13 @@ const DEPARTMENTS = [
   {
     role: "Corporate Inquiries & Commercial Desk",
     email: "info@rivantagreen.com",
-    phone: "+91 98930 15375",
+    phone: "0755 427 0755",
     focus: "Official corporate correspondence, executive offices, commercial off-take, strategic industrial partnerships, and media relations.",
   },
   {
     role: "Operations & Partner Support Desk",
     email: "support@rivantagreen.com",
-    phone: "+91 98930 15375",
+    phone: "+91 98930 13735",
     focus: "Feedstock sourcing coordination, partner operations, technical documentation assistance, and operational inquiries.",
   },
 ];
@@ -96,12 +96,12 @@ export default function ContactPage() {
         primaryCtaHref="#inquiry-form"
         secondaryCtaText="View Corporate Background"
         secondaryCtaHref="/about"
-        telemetryTag="Direct Phone • +91 98930 15375 • Bhopal, India"
+        telemetryTag="Direct Phone • 0755 427 0755 • +91 98930 13735 • Bhopal, India"
       />
 
       {/* Infinite Industrial Ticker */}
       <MarqueeText
-        phrase="REGISTERED OFFICE: ARERA COLONY, BHOPAL — CORPORATE OFFICE: KASTURBA NAGAR, BHOPAL — PHONE: +91 98930 15375 — INFO: INFO@RIVANTAGREEN.COM — SUPPORT: SUPPORT@RIVANTAGREEN.COM — "
+        phrase="REGISTERED OFFICE: ARERA COLONY, BHOPAL — CORPORATE OFFICE: KASTURBA NAGAR, BHOPAL — PHONE: 0755 427 0755 / +91 98930 13735 — INFO: INFO@RIVANTAGREEN.COM — SUPPORT: SUPPORT@RIVANTAGREEN.COM — "
         theme="light"
       />
 
@@ -110,25 +110,31 @@ export default function ContactPage() {
         <div className="u-container u-container--1 u-container--pad">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {/* Phone Card */}
-            <a
-              href="tel:+919893015375"
-              className="p-6 rounded-2xl bg-[#f6f8f6] hover:bg-[#fae9dc] border border-[#13271e]/10 transition-all duration-300 group flex items-start gap-4"
-            >
+            <div className="p-6 rounded-2xl bg-[#f6f8f6] hover:bg-[#fae9dc] border border-[#13271e]/10 transition-all duration-300 group flex items-start gap-4">
               <div className="w-11 h-11 rounded-xl bg-[#e06425]/10 text-[#e06425] group-hover:bg-[#e06425] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                 <Phone className="w-5 h-5" />
               </div>
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[#13271e]/60 block mb-1">
-                  Direct Line
+                  Direct Lines
                 </span>
-                <span className="font-sans font-medium text-base text-[#13271e] group-hover:text-[#e06425] transition-colors block">
-                  +91 98930 15375
-                </span>
+                <a
+                  href="tel:+917554270755"
+                  className="font-sans font-medium text-base text-[#13271e] hover:text-[#e06425] transition-colors block"
+                >
+                  0755 427 0755
+                </a>
+                <a
+                  href="tel:+919893013735"
+                  className="font-sans font-medium text-base text-[#13271e] hover:text-[#e06425] transition-colors block"
+                >
+                  +91 98930 13735
+                </a>
                 <span className="font-mono text-[11px] text-[#13271e]/50 mt-1 block">
                   Mon – Sat, 09:30 – 18:30 IST
                 </span>
               </div>
-            </a>
+            </div>
 
             {/* Corporate Email Card */}
             <a

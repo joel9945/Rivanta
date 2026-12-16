@@ -122,7 +122,7 @@ const structuredData = {
       description:
         "Rivanta Green is developing an integrated industrial ecosystem across precipitated silica, renewable energy solutions (EDSP/EOCM), sustainable aviation fuel (SAF), and agricultural residue valorisation in India.",
       email: "info@rivantagreen.com",
-      telephone: "+91 98930 15375",
+      telephone: ["+91 755 427 0755", "+91 98930 13735"],
       foundingLocation: {
         "@type": "Place",
         name: "Bhopal, Madhya Pradesh, India",
@@ -154,7 +154,7 @@ const structuredData = {
         {
           "@type": "ContactPoint",
           contactType: "corporate communications",
-          telephone: "+91 98930 15375",
+          telephone: "+91 755 427 0755",
           email: "info@rivantagreen.com",
           areaServed: "IN",
           availableLanguage: ["English", "Hindi"],
@@ -162,7 +162,7 @@ const structuredData = {
         {
           "@type": "ContactPoint",
           contactType: "customer support",
-          telephone: "+91 98930 15375",
+          telephone: "+91 98930 13735",
           email: "support@rivantagreen.com",
           areaServed: "IN",
           availableLanguage: ["English", "Hindi"],

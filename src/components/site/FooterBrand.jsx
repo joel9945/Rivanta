@@ -24,7 +24,8 @@ export function FooterBrand({ isSubpage = false }) {
             </div>
             <div className="rivanta-footer-direct">
               <a className="rivanta-footer-email" href="mailto:info@rivantagreen.com">info@rivantagreen.com</a>
-              <a className="rivanta-footer-phone" href="tel:+919893015375">+91 98930 15375</a>
+              <a className="rivanta-footer-phone" href="tel:+917554270755">0755 427 0755</a>
+              <a className="rivanta-footer-phone" href="tel:+919893013735">+91 98930 13735</a>
             </div>
           </div>
           <div className="rivanta-footer-columns">

@@ -29,7 +29,9 @@ export function PartnerDirectory() {
 <h4>Direct Corporate Desk</h4>
 <div className="rivanta-desk-line">
 <span className="rivanta-desk-label">Direct Line</span>
-<a href="tel:+919893025375">+91 98930 25375</a>
+<a href="tel:+917554270755">0755 427 0755</a>
+<span aria-hidden="true" className="mx-2 opacity-40">/</span>
+<a href="tel:+919893013735">+91 98930 13735</a>
 </div>
 <dl className="rivanta-desk-emails">
 <div><dt>Corporate Inquiries</dt><dd><a href="mailto:info@rivantagreen.com">info@rivantagreen.com</a></dd></div>
