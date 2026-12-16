@@ -10,15 +10,15 @@ import "./bio-silica.css";
 const ORIGIN_PILLARS = [
   {
     number: "01",
-    title: "Raw Material",
+    title: "Agricultural Origin",
     description:
-      "Sourced directly from regional paddy mills, rice husk provides a dependable, non-mined silica feedstock integrated into local agricultural supply chains.",
+      "Sourced from regional rice milling networks rather than mineral mining, building a renewable domestic supply foundation.",
   },
   {
     number: "02",
-    title: "Material Processing",
+    title: "Batch Consistency",
     description:
-      "Silica-rich ash recovered from thermal conversion is dissolved, clarified through staged filtration, precipitated, and dried into a uniform amorphous powder.",
+      "Produced under disciplined quality controls to maintain uniform particle characteristics, moisture balance, and formulation reliability.",
   },
   {
     number: "03",
@@ -28,56 +28,56 @@ const ORIGIN_PILLARS = [
   },
 ];
 
-const PROCESS_STAGES: ProcessStage[] = [
+const PRODUCT_STRENGTHS: ProcessStage[] = [
   {
     step: "01",
-    title: "Rice Husk",
-    summary: "Sourcing, screening, and moisture grading of rice husk feedstock.",
+    title: "Non-Mineral Sourcing",
+    summary: "Agricultural rice husk feedstock integrated with regional milling hubs.",
     detail:
-      "Rice husk procured from regional milling networks is screened for foreign matter and graded for moisture content to ensure stable thermal processing.",
+      "Sourcing rice husk from established paddy-milling regions creates a steady domestic raw material base without reliance on mineral extraction or imported precursors.",
     image: "/Golden Rice Husk Texture.png",
-    alt: "Rice husk agricultural feedstock",
-    meta: "Feedstock Preparation",
+    alt: "Rice husk agricultural raw material",
+    meta: "Feedstock Advantage",
   },
   {
     step: "02",
-    title: "Thermal Recovery",
-    summary: "Controlled thermal processing yielding silica-rich ash and heat.",
+    title: "Industrial Infrastructure",
+    summary: "Purpose-built facilities engineered for continuous commercial operation.",
     detail:
-      "Controlled thermal conversion burns off organic biomass to produce amorphous silica ash while capturing process heat for downstream plant utilities.",
+      "Modern industrial equipment supports closed-system handling, operational discipline, and clean utility management across commercial production.",
     image: "/images/bio-silica/process-recovery.jpg",
-    alt: "Stainless steel biomass thermal recovery reactor vessel",
-    meta: "Thermal & Energy Recovery",
+    alt: "Modern industrial processing facility",
+    meta: "Plant Reliability",
   },
   {
     step: "03",
-    title: "Purification",
-    summary: "Alkaline digestion of ash followed by multi-stage filtration.",
+    title: "Quality Assurance",
+    summary: "Strict batch testing for physical uniformity and compounding stability.",
     detail:
-      "Silica is extracted into an alkaline silicate solution and clarified through multi-stage filtration to remove trace carbon and mineral impurities.",
+      "Finished lots undergo structured quality evaluation for moisture content, physical consistency, and dispersion suitability before release.",
     image: "/images/bio-silica/process-purification.jpg",
-    alt: "Stainless steel chemical purification and filtration columns",
-    meta: "Extraction & Filtration",
+    alt: "Stainless steel quality and industrial processing columns",
+    meta: "Material Standards",
   },
   {
     step: "04",
-    title: "Precipitated Silica",
-    summary: "Controlled acid precipitation, washing, and drying.",
+    title: "Amorphous White Silica",
+    summary: "Clean precipitated silica suited for demanding industrial formulations.",
     detail:
-      "Controlled reaction parameters precipitate amorphous silica with consistent particle structure, followed by multi-step washing and drying.",
+      "Targeted physical properties support effective rubber reinforcement, paint flatting, viscosity balance, and flow control across diverse end uses.",
     image: "/White Powder in Glass Petri Dish.png",
     alt: "Purified white precipitated silica powder",
-    meta: "Precipitation & Drying",
+    meta: "Product Profile",
   },
   {
     step: "05",
-    title: "Bulk Dispatch",
-    summary: "Batch quality inspection, bulk packaging, and dispatch.",
+    title: "Domestic Supply Security",
+    summary: "Commercial bulk packaging and dependable dispatch across India.",
     detail:
-      "Finished batches are checked for moisture and physical uniformity prior to bulk packaging and dispatch to tyre, rubber, and chemical manufacturers.",
+      "Local production reduces supply-chain lead times and import dependency for Indian tyre, rubber, coatings, and chemical manufacturers.",
     image: "/images/Silica Processing Tower at Sunset.png",
-    alt: "Industrial silica processing facility and storage infrastructure",
-    meta: "Quality Assurance & Logistics",
+    alt: "Industrial silica facility and storage infrastructure",
+    meta: "Supply & Logistics",
   },
 ];
 
@@ -126,7 +126,7 @@ export default function BioSilicaPage() {
         refined
         title="The Building Blocks of Technology:"
         highlightedText="Precipitated Silica."
-        description="Developing industrial-grade precipitated silica from rice husk ash for Indian manufacturing, alongside ongoing research into purified silicon materials."
+        description="Developing industrial-grade precipitated silica from agricultural rice husk for Indian manufacturing, alongside ongoing research into purified silicon materials."
         imageSrc="/images/bio-silica-lab.jpg"
         breadcrumbs={[
           { label: "Our Businesses", href: "/#businesses" },
@@ -145,10 +145,10 @@ export default function BioSilicaPage() {
             {/* Left Narrative Copy */}
             <div className="lg:col-span-5">
               <h2 className="font-sans font-normal text-3xl sm:text-4xl md:text-5xl lg:text-[3.1rem] tracking-tight leading-[1.1] text-[#13271e] reveal-up">
-                Precipitated silica recovered from rice husk.
+                Precipitated silica from agricultural rice husk.
               </h2>
               <p className="font-sans text-sm sm:text-base text-[#13271e]/85 font-normal mt-5 leading-[1.7] max-w-[44ch] reveal-up delay-150">
-                Rice husk provides a reliable non-mineral source of silica. Through controlled thermal recovery, chemical purification, and precipitation, this agricultural residue is converted into industrial-grade precipitated silica for domestic manufacturing.
+                Rice husk offers a dependable non-mineral source of amorphous silica. Rivanta is building commercial capability to supply consistent industrial precipitated silica for domestic tyre, rubber, coatings, and chemical manufacturers.
               </p>
             </div>
 
@@ -210,8 +210,8 @@ export default function BioSilicaPage() {
         </div>
       </section>
 
-      {/* Manufacturing Process Section */}
-      <ProcessFlowShowcase stages={PROCESS_STAGES} />
+      {/* Product Strengths & Supply Carousel */}
+      <ProcessFlowShowcase stages={PRODUCT_STRENGTHS} />
 
       {/* Applications Section */}
       <section id="applications" className="py-14 sm:py-20 md:py-24 lg:py-28 bg-[#eceee9] scroll-mt-24">

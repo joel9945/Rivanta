@@ -65,18 +65,18 @@ export default function ProcessFlowShowcase({ stages }: ProcessFlowShowcaseProps
             id="process-flow-title"
             className="font-sans font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] tracking-tight leading-[1.15] text-white"
           >
-            From Rice Husk to Precipitated Silica
+            Product Strengths &amp; Supply
           </h2>
           <p className="font-sans text-sm sm:text-base text-white/75 font-light max-w-2xl mx-auto mt-3 leading-relaxed">
-            Five controlled production stages converting agricultural rice husk into industrial-grade precipitated silica for domestic manufacturing.
+            Built around consistent material quality, non-mineral domestic sourcing, and reliable industrial supply across India.
           </p>
         </div>
 
-        {/* Centered Horizontal Peeking Carousel Stage */}
+        {/* Centered Horizontal Peeking Carousel */}
         <div
           role="region"
           aria-roledescription="carousel"
-          aria-label="Precipitated silica production process stages"
+          aria-label="Precipitated silica product strengths and supply"
           className="bio-silica-process-carousel relative w-full"
           style={{ "--track-index": trackIndex } as React.CSSProperties}
         >
@@ -139,7 +139,7 @@ export default function ProcessFlowShowcase({ stages }: ProcessFlowShowcaseProps
                               isCenter ? "text-[#13271e]" : "text-white/85"
                             }`}
                           >
-                            {stage.meta ?? "Process Route"}
+                            {stage.meta ?? "Material Advantage"}
                           </p>
                           <button
                             type="button"
@@ -181,7 +181,7 @@ export default function ProcessFlowShowcase({ stages }: ProcessFlowShowcaseProps
           <button
             type="button"
             onClick={prevStage}
-            aria-label="Previous process stage"
+            aria-label="Previous highlight"
             style={{ left: "calc(50% - var(--slide-w) / 2 - 18px)" }}
             className="hidden md:flex absolute top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#e87a24] hover:bg-[#f28c38] text-[#111111] items-center justify-center shadow-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
@@ -190,7 +190,7 @@ export default function ProcessFlowShowcase({ stages }: ProcessFlowShowcaseProps
           <button
             type="button"
             onClick={nextStage}
-            aria-label="Next process stage"
+            aria-label="Next highlight"
             style={{ right: "calc(50% - var(--slide-w) / 2 - 18px)" }}
             className="hidden md:flex absolute top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#e87a24] hover:bg-[#f28c38] text-[#111111] items-center justify-center shadow-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
@@ -203,7 +203,7 @@ export default function ProcessFlowShowcase({ stages }: ProcessFlowShowcaseProps
           <button
             type="button"
             onClick={prevStage}
-            aria-label="Previous process stage"
+            aria-label="Previous highlight"
             className="md:hidden w-9 h-9 rounded-full bg-[#e87a24] hover:bg-[#f28c38] text-[#111111] flex items-center justify-center cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" strokeWidth={2.25} />
@@ -211,7 +211,7 @@ export default function ProcessFlowShowcase({ stages }: ProcessFlowShowcaseProps
 
           <div
             role="tablist"
-            aria-label="Process stage selector"
+            aria-label="Product strength selector"
             className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-black/60 border border-white/10"
           >
             {stages.map((stage, idx) => {
@@ -237,16 +237,16 @@ export default function ProcessFlowShowcase({ stages }: ProcessFlowShowcaseProps
           <button
             type="button"
             onClick={nextStage}
-            aria-label="Next process stage"
+            aria-label="Next highlight"
             className="md:hidden w-9 h-9 rounded-full bg-[#e87a24] hover:bg-[#f28c38] text-[#111111] flex items-center justify-center cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" strokeWidth={2.25} />
           </button>
         </div>
 
-        {/* Screen-reader live stage announcement */}
+        {/* Screen-reader live highlight announcement */}
         <p className="sr-only" aria-live="polite">
-          Stage {current.step} of 0{count}: {current.title}
+          Item {current.step} of 0{count}: {current.title}
         </p>
       </div>
     </section>
