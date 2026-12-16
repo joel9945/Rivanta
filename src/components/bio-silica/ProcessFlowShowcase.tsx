@@ -65,10 +65,10 @@ export default function ProcessFlowShowcase({ stages }: ProcessFlowShowcaseProps
             id="process-flow-title"
             className="font-sans font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] tracking-tight leading-[1.15] text-white"
           >
-            From Residue to Refined Material
+            From Rice Husk to Refined Silica
           </h2>
           <p className="font-sans text-sm sm:text-base text-white/75 font-light max-w-2xl mx-auto mt-3 leading-relaxed">
-            A five-stage production process converting agricultural rice husk into amorphous precipitated silica for industrial applications.
+            A five-step process that turns ordinary rice husk from local mills into clean silica powder for Indian manufacturers.
           </p>
         </div>
 
