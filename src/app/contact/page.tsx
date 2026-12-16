@@ -1,5 +1,5 @@
 import ContactFaq, { type FaqItem } from "@/components/ContactFaq";
-import ContactWorkspace from "@/components/ContactWorkspace";
+import ContactForm from "@/components/ContactForm";
 import SubpageHero from "@/components/SubpageHero";
 import "@/styles/refined-subpage.css";
 import { ArrowUpRight } from "lucide-react";
@@ -25,17 +25,36 @@ const OFFICE = {
     "https://www.google.com/maps/search/?api=1&query=B-29%2C+3rd+Floor%2C+Kasturba+Nagar%2C+Next+to+Lake+City+Hospital%2C+Chetak+Bridge%2C+Bhopal%2C+Madhya+Pradesh+462023%2C+India",
 };
 
+const BUSINESS_DESKS = [
+  {
+    name: "Precipitated Silica",
+    detail: "Rubber compounding, coatings, and material specification discussions.",
+  },
+  {
+    name: "EDSP / EOCM (Renewable Gas)",
+    detail: "Clean mobility, industrial thermal fuel, and prospective off-take.",
+  },
+  {
+    name: "Sustainable Aviation Fuel",
+    detail: "Technology licensing and aviation fuel infrastructure discussions.",
+  },
+  {
+    name: "Feedstock Sourcing & Logistics",
+    detail: "Regional paddy millers, aggregators, and agricultural residue supply.",
+  },
+];
+
 const FAQS: FaqItem[] = [
   {
-    q: "How can industrial buyers engage regarding Precipitated Silica?",
-    a: "Industrial procurement and technical teams in tyres, rubber compounding, and coatings can select 'Precipitated Silica' in the inquiry desk to initiate formal discussions around prospective supply requirements and material evaluation.",
+    q: "How can industrial buyers inquire about Precipitated Silica?",
+    a: "Industrial procurement and technical teams in tyres, rubber compounding, and coatings can select 'Precipitated Silica' in the inquiry form to start discussions around prospective supply requirements.",
   },
   {
     q: "What partnership discussions apply to EDSP / EOCM renewable gas?",
     a: "Rivanta welcomes exploratory dialogue with clean mobility operators, gas distribution entities, and industrial fuel users regarding prospective long-term off-take as project planning progresses.",
   },
   {
-    q: "How can technology providers engage on Sustainable Aviation Fuel?",
+    q: "How can technology providers connect regarding Sustainable Aviation Fuel?",
     a: "Engineering licensors, refining groups, and aviation stakeholders can select 'Sustainable Aviation Fuel' above to initiate strategic and technical feasibility discussions.",
   },
   {
@@ -43,84 +62,128 @@ const FAQS: FaqItem[] = [
     a: "Regional paddy mills, rural aggregators, and FPOs interested in structured crop-residue sourcing may select 'Feedstock Sourcing & Logistics' or write directly to support@rivantagreen.com.",
   },
   {
-    q: "Which desk handles official corporate and executive correspondence?",
-    a: "Official corporate correspondence and institutional inquiries are coordinated from our Bhopal Corporate Office at info@rivantagreen.com or on 0755 427 0755 / +91 98930 13735 during office hours.",
+    q: "Who handles general corporate and executive correspondence?",
+    a: "Official corporate correspondence is handled from our Bhopal office at info@rivantagreen.com or on 0755 427 0755 / +91 98930 13735 during working hours.",
   },
 ];
 
 export default function ContactPage() {
   return (
     <div className="refined-subpage-page">
-      {/* Framed Canvas Hero matching global Rivanta architecture */}
       <SubpageHero
         badge=""
         telemetryTag=""
         refined
-        title="Direct Channels For"
-        highlightedText="Corporate Engagement."
-        description="Connect with Rivanta Green Innovative Ventures Private Limited across industrial materials, renewable energy partnerships, and regional biomass sourcing."
+        title="Contact"
+        highlightedText="Rivanta Green."
+        description="Connect with our corporate and operations team in Bhopal regarding commercial partnerships, biomass sourcing, and industrial inquiries."
         imageSrc="/images/company-facility-overview.jpg"
-        imageAlt="Rivanta Green corporate and industrial development campus overview"
+        imageAlt="Rivanta Green corporate and industrial campus overview"
         breadcrumbs={[{ label: "Contact" }]}
-        primaryCtaText="Initiate Business Inquiry"
-        primaryCtaHref="#inquiry-desk"
-        secondaryCtaText="Corporate Overview"
+        primaryCtaText="Send an Inquiry"
+        primaryCtaHref="#inquiry"
+        secondaryCtaText="About the Company"
         secondaryCtaHref="/about"
       />
 
-      {/* Institutional Headquarters & Diagonal Campus Split */}
+      {/* Corporate Headquarters & Diagonal Campus Photography */}
       <section className="py-14 sm:py-20 md:py-24 lg:py-28 bg-[#f6f8f6]">
         <div className="u-container u-container--1 u-container--pad">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-y-14 lg:gap-x-12 items-center">
-            {/* Left Institutional Identity & Registered Location */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-y-14 lg:gap-x-12 items-start">
             <div className="lg:col-span-5 space-y-6">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#e06425] block mb-3">
-                  Corporate Headquarters
-                </span>
-                <h2 className="font-sans font-normal text-3xl sm:text-4xl md:text-5xl lg:text-[3rem] tracking-tight leading-[1.08] text-[#13271e] reveal-up">
-                  Bhopal Corporate Office.
-                </h2>
-                <p className="font-sans text-sm sm:text-base text-[#13271e]/80 font-normal mt-4 leading-[1.7] max-w-[44ch] reveal-up delay-150">
-                  Executive correspondence, commercial negotiations, and project
-                  coordination for {OFFICE.entity} operate from our Bhopal
-                  headquarters.
-                </p>
-              </div>
+              <h2 className="font-sans font-normal text-3xl sm:text-4xl md:text-[2.75rem] tracking-tight leading-[1.1] text-[#13271e] reveal-up">
+                Corporate Office
+              </h2>
+              <p className="font-sans text-sm sm:text-base text-[#13271e]/80 font-normal leading-[1.7] max-w-[44ch]">
+                All commercial discussions, feedstock partnerships, and corporate
+                correspondence for {OFFICE.entity} are coordinated from Bhopal.
+              </p>
 
-              <div className="border-y border-[#13271e]/12 py-5 space-y-3">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-sans text-sm font-medium text-[#13271e]">
+              <div className="border-t border-[#13271e]/15 divide-y divide-[#13271e]/12">
+                <div className="py-4 space-y-1.5">
+                  <div className="text-sm font-medium text-[#13271e]">
                     {OFFICE.label}
-                  </span>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#13271e]/55">
-                    CIN: {OFFICE.cin}
-                  </span>
+                  </div>
+                  <address className="not-italic font-sans text-sm text-[#13271e]/80 leading-relaxed">
+                    {OFFICE.lines.map((line) => (
+                      <div key={line}>{line}</div>
+                    ))}
+                  </address>
+                  <div className="pt-1">
+                    <a
+                      href={OFFICE.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-[#13271e] hover:text-[#e06425] border-b border-[#13271e]/25 hover:border-[#e06425] pb-0.5 transition-colors"
+                    >
+                      <span>View on Google Maps</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
 
-                <address className="not-italic font-sans text-sm text-[#13271e]/80 leading-relaxed">
-                  {OFFICE.lines.map((line) => (
-                    <div key={line}>{line}</div>
-                  ))}
-                </address>
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <div className="text-xs font-medium text-[#13271e]/60 mb-1">
+                      Telephone
+                    </div>
+                    <a
+                      href={`tel:${OFFICE.phoneTel}`}
+                      className="block font-sans text-sm font-medium text-[#13271e] hover:text-[#e06425] transition-colors"
+                    >
+                      {OFFICE.phone}
+                    </a>
+                    <a
+                      href={`tel:${OFFICE.mobileTel}`}
+                      className="block font-sans text-sm font-medium text-[#13271e] hover:text-[#e06425] transition-colors mt-0.5"
+                    >
+                      {OFFICE.mobile}
+                    </a>
+                  </div>
 
-                <div className="pt-1">
-                  <a
-                    href={OFFICE.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#13271e] hover:text-[#e06425] border-b border-[#13271e]/25 hover:border-[#e06425] pb-1 transition-colors"
-                  >
-                    <span>View Corporate Location</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                  <div>
+                    <div className="text-xs font-medium text-[#13271e]/60 mb-1">
+                      Office Hours
+                    </div>
+                    <div className="font-sans text-sm font-medium text-[#13271e]">
+                      09:30 – 18:30 IST
+                    </div>
+                    <div className="font-sans text-xs text-[#13271e]/65 mt-0.5">
+                      Monday – Saturday
+                    </div>
+                  </div>
+                </div>
+
+                <div className="py-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <div className="text-xs font-medium text-[#13271e]/60 mb-1">
+                      Corporate &amp; Commercial
+                    </div>
+                    <a
+                      href={`mailto:${OFFICE.email}`}
+                      className="font-sans text-sm font-medium text-[#13271e] hover:text-[#e06425] transition-colors break-all"
+                    >
+                      {OFFICE.email}
+                    </a>
+                  </div>
+
+                  <div>
+                    <div className="text-xs font-medium text-[#13271e]/60 mb-1">
+                      Feedstock &amp; Vendor Support
+                    </div>
+                    <a
+                      href={`mailto:${OFFICE.supportEmail}`}
+                      className="font-sans text-sm font-medium text-[#13271e] hover:text-[#e06425] transition-colors break-all"
+                    >
+                      {OFFICE.supportEmail}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Signature Diagonal Split Campus Visual (Matches Business Vertical Pages) */}
             <div className="lg:col-span-7 relative w-full reveal-up delay-150">
-              <div className="relative w-full h-[240px] sm:h-[300px] lg:h-[350px] xl:h-[380px] rounded-xl lg:rounded-2xl overflow-hidden [--diag:48px] sm:[--diag:64px] lg:[--diag:80px] [--gap:8px] lg:[--gap:12px]">
+              <div className="relative w-full h-[260px] sm:h-[340px] lg:h-[420px] rounded-xl lg:rounded-2xl overflow-hidden [--diag:48px] sm:[--diag:64px] lg:[--diag:80px] [--gap:8px] lg:[--gap:12px]">
                 <div
                   className="absolute inset-y-0 left-0 overflow-hidden"
                   style={{
@@ -131,7 +194,7 @@ export default function ContactPage() {
                 >
                   <Image
                     src="/images/about-industrial-plant-ground.jpg"
-                    alt="Rivanta Green planned industrial campus architecture"
+                    alt="Rivanta Green industrial campus architecture"
                     fill
                     sizes="(max-width: 1024px) 52vw, 32vw"
                     className="object-cover object-center"
@@ -147,7 +210,7 @@ export default function ContactPage() {
                 >
                   <Image
                     src="/images/projects-engineering-civil.jpg"
-                    alt="Industrial engineering and project execution infrastructure"
+                    alt="Rivanta Green engineering and infrastructure site"
                     fill
                     sizes="(max-width: 1024px) 58vw, 38vw"
                     className="object-cover object-center"
@@ -155,123 +218,76 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Four Numbered Institutional Communication Desks */}
-            <div className="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pt-10 border-t border-[#13271e]/12 reveal-up delay-200">
-              <div className="space-y-2.5">
-                <span className="block font-sans text-xl sm:text-2xl font-medium tracking-tight text-[#e06425] leading-none">
-                  01
-                </span>
-                <h3 className="font-sans font-medium text-lg tracking-tight text-[#13271e] leading-snug">
-                  Direct Telephone
-                </h3>
-                <div className="space-y-1 pt-0.5">
-                  <a
-                    href={`tel:${OFFICE.phoneTel}`}
-                    className="block font-sans text-sm sm:text-[15px] font-medium text-[#13271e] hover:text-[#e06425] transition-colors"
-                  >
-                    {OFFICE.phone}
-                  </a>
-                  <a
-                    href={`tel:${OFFICE.mobileTel}`}
-                    className="block font-sans text-sm sm:text-[15px] font-medium text-[#13271e] hover:text-[#e06425] transition-colors"
-                  >
-                    {OFFICE.mobile}
-                  </a>
-                </div>
-                <p className="font-sans text-xs text-[#13271e]/65 leading-relaxed">
-                  Corporate reception &amp; direct desk line
-                </p>
+      {/* Direct Corporate Inquiry Section — Clean Two-Column Architectural Surface */}
+      <section
+        id="inquiry"
+        className="py-16 sm:py-20 md:py-24 lg:py-28 bg-white border-y border-[#13271e]/10 scroll-mt-24"
+      >
+        <div className="u-container u-container--1 u-container--pad">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <h2 className="font-sans font-normal text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight leading-[1.1] text-[#13271e]">
+                Write to Our Team
+              </h2>
+              <p className="font-sans text-sm sm:text-base text-[#13271e]/75 leading-relaxed max-w-[42ch]">
+                Share your organization profile and requirements using the form.
+                Each inquiry is reviewed directly by the appropriate team in
+                Bhopal.
+              </p>
+
+              <div className="border-t border-[#13271e]/12 divide-y divide-[#13271e]/10 pt-1">
+                {BUSINESS_DESKS.map((desk) => (
+                  <div key={desk.name} className="py-3.5">
+                    <div className="font-sans text-sm font-medium text-[#13271e]">
+                      {desk.name}
+                    </div>
+                    <p className="font-sans text-xs sm:text-[13px] text-[#13271e]/65 mt-0.5 leading-relaxed">
+                      {desk.detail}
+                    </p>
+                  </div>
+                ))}
               </div>
 
-              <div className="space-y-2.5">
-                <span className="block font-sans text-xl sm:text-2xl font-medium tracking-tight text-[#e06425] leading-none">
-                  02
-                </span>
-                <h3 className="font-sans font-medium text-lg tracking-tight text-[#13271e] leading-snug">
-                  Commercial &amp; Executive Desk
-                </h3>
-                <a
-                  href={`mailto:${OFFICE.email}`}
-                  className="block font-sans text-sm sm:text-[15px] font-medium text-[#13271e] hover:text-[#e06425] transition-colors pt-0.5 break-all"
-                >
-                  {OFFICE.email}
-                </a>
-                <p className="font-sans text-xs text-[#13271e]/65 leading-relaxed">
-                  Institutional alliances, product enquiries &amp; licensing
-                </p>
-              </div>
+              <p className="font-sans text-xs text-[#13271e]/55 pt-2">
+                {OFFICE.entity} &middot; CIN: {OFFICE.cin}
+              </p>
+            </div>
 
-              <div className="space-y-2.5">
-                <span className="block font-sans text-xl sm:text-2xl font-medium tracking-tight text-[#e06425] leading-none">
-                  03
-                </span>
-                <h3 className="font-sans font-medium text-lg tracking-tight text-[#13271e] leading-snug">
-                  Vendor &amp; Feedstock Desk
-                </h3>
-                <a
-                  href={`mailto:${OFFICE.supportEmail}`}
-                  className="block font-sans text-sm sm:text-[15px] font-medium text-[#13271e] hover:text-[#e06425] transition-colors pt-0.5 break-all"
-                >
-                  {OFFICE.supportEmail}
-                </a>
-                <p className="font-sans text-xs text-[#13271e]/65 leading-relaxed">
-                  Paddy millers, rural aggregators &amp; logistics coordination
-                </p>
-              </div>
-
-              <div className="space-y-2.5">
-                <span className="block font-sans text-xl sm:text-2xl font-medium tracking-tight text-[#e06425] leading-none">
-                  04
-                </span>
-                <h3 className="font-sans font-medium text-lg tracking-tight text-[#13271e] leading-snug">
-                  Office Operations
-                </h3>
-                <p className="font-sans text-sm sm:text-[15px] font-medium text-[#13271e] pt-0.5">
-                  09:30 – 18:30 IST
-                </p>
-                <p className="font-sans text-xs text-[#13271e]/65 leading-relaxed">
-                  Monday through Saturday • Bhopal Corporate Office
-                </p>
-              </div>
+            <div className="lg:col-span-7 lg:pl-12 lg:border-l lg:border-[#13271e]/12">
+              <ContactForm />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Deep Forest Executive Routing & Direct Submission Workspace */}
-      <ContactWorkspace />
-
-      {/* 2-Column Executive Governance & Protocols FAQ Section */}
-      <section className="py-14 sm:py-20 md:py-24 bg-[#eceee9] border-t border-[#13271e]/8">
+      {/* Frequently Asked Questions */}
+      <section className="py-14 sm:py-20 md:py-24 bg-[#eceee9]">
         <div className="u-container u-container--1 u-container--pad">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#e06425] block mb-2.5">
-                  Engagement Guidelines
-                </span>
-                <h2 className="font-sans font-normal text-3xl sm:text-4xl tracking-tight leading-[1.1] text-[#13271e]">
-                  Engagement Protocols.
-                </h2>
-              </div>
+            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+              <h2 className="font-sans font-normal text-3xl sm:text-4xl tracking-tight leading-[1.1] text-[#13271e]">
+                Frequently Asked Questions
+              </h2>
               <p className="font-sans text-sm sm:text-[15px] text-[#13271e]/75 font-normal leading-relaxed max-w-[38ch]">
-                Reference guidance for industrial procurement teams,
-                technology partners, and agricultural suppliers initiating
-                formal correspondence.
+                Answers to common questions from industrial buyers, technology
+                partners, and regional suppliers.
               </p>
-              <div className="pt-2 flex flex-wrap gap-5 border-t border-[#13271e]/12">
+              <div className="pt-2 flex flex-wrap gap-6 border-t border-[#13271e]/12">
                 <Link
                   href="/privacy-policy"
-                  className="font-mono text-xs uppercase tracking-wider text-[#13271e] hover:text-[#e06425] transition-colors"
+                  className="font-sans text-sm font-medium text-[#13271e] hover:text-[#e06425] transition-colors"
                 >
                   Privacy Policy
                 </Link>
                 <Link
-                  href="/#businesses"
-                  className="font-mono text-xs uppercase tracking-wider text-[#13271e] hover:text-[#e06425] transition-colors"
+                  href="/about"
+                  className="font-sans text-sm font-medium text-[#13271e] hover:text-[#e06425] transition-colors"
                 >
-                  Business Verticals
+                  About Rivanta Green
                 </Link>
               </div>
             </div>

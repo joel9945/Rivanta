@@ -3,7 +3,6 @@
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
-  ShieldCheck,
   Calendar,
   Lock,
   Mail,
@@ -198,41 +197,36 @@ export default function PrivacyPolicyClient() {
           {/* Breadcrumb Navigation */}
           <nav
             aria-label="Breadcrumbs"
-            className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#13271e]/60 mb-6 flex-wrap"
+            className="flex items-center gap-2 font-sans text-xs sm:text-sm text-[#13271e]/60 mb-6 flex-wrap"
           >
             <Link href="/" className="hover:text-[#e06425] transition-colors">
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#13271e]/30" />
-            <span className="text-[#13271e]/50">Institutional Governance</span>
+            <span className="text-[#13271e]/60">Governance</span>
             <ChevronRight className="w-3.5 h-3.5 text-[#13271e]/30" />
-            <span className="text-[#13271e] font-semibold">Privacy Policy</span>
+            <span className="text-[#13271e] font-medium">Privacy Policy</span>
           </nav>
 
           {/* Title & Organization Identity */}
           <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f0f4f1] border border-[#13271e]/10 font-mono text-xs uppercase tracking-wider text-[#2d7a54] font-medium">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#2d7a54]" />
-              <span>Statutory Data Protection Policy</span>
-            </div>
-
-            <h1 className="font-sans font-light text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#13271e] tracking-tight leading-[1.08]">
-              Privacy <span className="font-semibold text-[#e06425]">Policy.</span>
+            <h1 className="font-sans font-normal text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#13271e] tracking-tight leading-[1.08]">
+              Privacy Policy
             </h1>
 
-            <p className="font-sans text-base sm:text-lg text-[#13271e]/75 font-light leading-relaxed">
+            <p className="font-sans text-base sm:text-lg text-[#13271e]/75 font-normal leading-relaxed">
               Rivanta Green Innovative Ventures Private Limited
             </p>
 
-            {/* Document Key Metadata Badges */}
-            <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs text-[#13271e]/70 border-t border-[#13271e]/8">
+            {/* Document Metadata */}
+            <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-3 font-sans text-xs sm:text-sm text-[#13271e]/70 border-t border-[#13271e]/10">
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#e06425]" />
+                <Calendar className="w-4 h-4 text-[#13271e]/60" />
                 <span>Effective Date: <strong>3 November 2026</strong></span>
               </div>
               <div className="flex items-center gap-2">
-                <Lock className="w-4 h-4 text-[#2d7a54]" />
-                <span>Framework: <strong>DPDP Act, 2023 & IT Act, 2000</strong></span>
+                <Lock className="w-4 h-4 text-[#13271e]/60" />
+                <span>Framework: <strong>DPDP Act, 2023 &amp; IT Act, 2000</strong></span>
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-[#13271e]/60" />
@@ -251,11 +245,11 @@ export default function PrivacyPolicyClient() {
             <aside className="hidden lg:block lg:col-span-4 sticky top-28 space-y-5">
               <div className="bg-white rounded-3xl p-5 border border-[#13271e]/10 shadow-xs space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-[#13271e]/10">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#e06425] font-semibold flex items-center gap-2">
-                    <FileText className="w-4 h-4" />
-                    Table of Contents
+                  <span className="font-sans text-sm font-medium text-[#13271e] flex items-center gap-2">
+                    <FileText className="w-4 h-4 text-[#13271e]/70" />
+                    Contents
                   </span>
-                  <span className="font-mono text-[11px] text-[#13271e]/50 font-medium">16 Sections</span>
+                  <span className="font-sans text-xs text-[#13271e]/55">16 Sections</span>
                 </div>
 
                 {/* 4 Paginated Parts Grouping */}
@@ -276,21 +270,10 @@ export default function PrivacyPolicyClient() {
                           onClick={() => handlePageChange(part.page)}
                           className="w-full text-left flex items-center justify-between cursor-pointer border-0 bg-transparent mb-1.5"
                         >
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={`px-2 py-0.5 rounded-full font-mono text-[10px] uppercase font-bold tracking-wider ${
-                                isPartActive
-                                  ? "bg-[#e06425] text-white"
-                                  : "bg-[#13271e]/8 text-[#13271e]/70"
-                              }`}
-                            >
-                              {part.label}
-                            </span>
-                            <span className="font-sans text-xs font-semibold text-[#13271e] truncate">
-                              {part.title}
-                            </span>
-                          </div>
-                          <span className="font-mono text-[10px] text-[#13271e]/40">
+                          <span className={`font-sans text-xs font-semibold truncate ${isPartActive ? "text-[#e06425]" : "text-[#13271e]"}`}>
+                            {part.label} &middot; {part.title}
+                          </span>
+                          <span className="font-sans text-[11px] text-[#13271e]/45">
                             {part.range}
                           </span>
                         </button>
@@ -394,13 +377,8 @@ export default function PrivacyPolicyClient() {
                   <div>
                     {activePartMeta ? (
                       <div>
-                        <div className="flex items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#e06425]/10 text-[#e06425] font-mono text-xs font-bold uppercase tracking-wider">
-                            {activePartMeta.label}
-                          </span>
-                          <span className="font-mono text-xs text-[#13271e]/50">
-                            {activePartMeta.range}
-                          </span>
+                        <div className="font-sans text-xs font-medium text-[#e06425]">
+                          {activePartMeta.label} &middot; {activePartMeta.range}
                         </div>
                         <h2 className="font-sans text-base sm:text-lg font-medium text-[#13271e] tracking-tight mt-0.5">
                           {activePartMeta.title}
@@ -408,11 +386,11 @@ export default function PrivacyPolicyClient() {
                       </div>
                     ) : (
                       <div>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#13271e] text-white font-mono text-xs font-bold uppercase tracking-wider">
+                        <div className="font-sans text-xs font-medium text-[#13271e]/65">
                           All 16 Sections
-                        </span>
+                        </div>
                         <h2 className="font-sans text-base sm:text-lg font-medium text-[#13271e] tracking-tight mt-0.5">
-                          Complete Statutory Policy
+                          Complete Privacy Policy
                         </h2>
                       </div>
                     )}
@@ -512,9 +490,6 @@ export default function PrivacyPolicyClient() {
                             {sec.num}
                           </span>
                           <div className="min-w-0">
-                            <span className="font-mono text-[10px] uppercase tracking-wider text-[#e06425] font-semibold block mb-0.5">
-                              {sec.partLabel}
-                            </span>
                             <h2 className="font-sans text-base sm:text-lg font-medium text-[#13271e] tracking-tight truncate">
                               {sec.title}
                             </h2>
@@ -660,9 +635,6 @@ function renderSectionBody(id: string) {
           <p>Depending on the nature of your interaction with us, we may collect the following categories of information:</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="p-4 rounded-xl bg-[#f8faf8] border border-[#13271e]/8 space-y-1">
-              <span className="font-mono text-[10px] text-[#e06425] font-semibold uppercase tracking-wider block">
-                Category A
-              </span>
               <h4 className="font-sans text-sm font-semibold text-[#13271e]">
                 Personal &amp; Contact Information
               </h4>
@@ -672,9 +644,6 @@ function renderSectionBody(id: string) {
             </div>
 
             <div className="p-4 rounded-xl bg-[#f8faf8] border border-[#13271e]/8 space-y-1">
-              <span className="font-mono text-[10px] text-[#2d7a54] font-semibold uppercase tracking-wider block">
-                Category B
-              </span>
               <h4 className="font-sans text-sm font-semibold text-[#13271e]">
                 Business &amp; Professional Information
               </h4>
@@ -684,9 +653,6 @@ function renderSectionBody(id: string) {
             </div>
 
             <div className="p-4 rounded-xl bg-[#f8faf8] border border-[#13271e]/8 space-y-1">
-              <span className="font-mono text-[10px] text-[#13271e]/60 font-semibold uppercase tracking-wider block">
-                Category C
-              </span>
               <h4 className="font-sans text-sm font-semibold text-[#13271e]">
                 Website &amp; Technical Information
               </h4>
@@ -696,9 +662,6 @@ function renderSectionBody(id: string) {
             </div>
 
             <div className="p-4 rounded-xl bg-[#f8faf8] border border-[#13271e]/8 space-y-1">
-              <span className="font-mono text-[10px] text-[#ea6e2d] font-semibold uppercase tracking-wider block">
-                Category D
-              </span>
               <h4 className="font-sans text-sm font-semibold text-[#13271e]">
                 Communications &amp; Enquiries
               </h4>

@@ -1,64 +1,43 @@
 "use client";
 
-import MarqueeText from "@/components/MarqueeText";
 import SubpageHero from "@/components/SubpageHero";
-import {
-  Activity,
-  ArrowRight,
-  CheckCircle2,
-  Droplet,
-  Flame,
-  RefreshCw,
-  ShieldCheck,
-  Wind,
-} from "lucide-react";
+import "@/styles/refined-subpage.css";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 const STEWARDSHIP_PILLARS = [
   {
     id: "water-stewardship",
+    number: "01",
     title: "Industrial Water Stewardship",
-    subtitle: "Closed-Loop Design Objective",
-    metricValue: "ZLD Target",
-    metricLabel: "Design Standard",
+    alignment: "Closed-Loop Design Objective",
     description:
-      "Engineering facilities with Zero Liquid Discharge (ZLD) as a primary design objective where technically and operationally applicable, incorporating multi-stage recycling to minimize freshwater intake.",
-    icon: Droplet,
-    color: "#2d7a54",
+      "Planning facilities with Zero Liquid Discharge (ZLD) as a primary engineering objective where applicable, incorporating multi-stage water recycling to reduce freshwater draw.",
   },
   {
     id: "air-emissions",
+    number: "02",
     title: "Air Quality & Emission Controls",
-    subtitle: "Continuous Monitoring",
-    metricValue: "CEMS Standards",
-    metricLabel: "Regulatory Alignment",
+    alignment: "Continuous Emission Monitoring",
     description:
-      "Planning continuous emission monitoring systems (CEMS), high-efficiency baghouse filters, and enclosed pneumatic handling systems to manage particulate matter and operational emissions.",
-    icon: Wind,
-    color: "#e06425",
+      "Integrating continuous emission monitoring systems (CEMS), baghouse filtration, and enclosed pneumatic handling to manage particulate matter and process emissions.",
   },
   {
     id: "energy-efficiency",
+    number: "03",
     title: "Solar & Wind Energy Integration",
-    subtitle: "Captive Clean Power",
-    metricValue: "Hybrid Power",
-    metricLabel: "Renewable Generation",
+    alignment: "Captive Renewable Power",
     description:
-      "Envisioning solar PV arrays and wind turbine installations integrated into our industrial campus, alongside process waste-heat recovery, to diversify power supply and reduce reliance on conventional energy sources.",
-    icon: Flame,
-    color: "#34835a",
+      "Evaluating solar PV arrays and wind power integration alongside process waste-heat recovery to diversify campus power and minimize fossil electricity consumption.",
   },
   {
     id: "circular-byproducts",
+    number: "04",
     title: "Biochar & Circular By-Products",
-    subtitle: "Resource Recovery",
-    metricValue: "Nutrient & Carbon",
-    metricLabel: "Value from Residues",
+    alignment: "Material & Nutrient Recovery",
     description:
-      "Assessing carbon-rich solids for biochar and carbon fibre research, while processing anaerobic digestate into tested organic fertilizers to return vital nutrients back to agricultural soils.",
-    icon: RefreshCw,
-    color: "#ea6e2d",
+      "Evaluating carbon-rich solids for biochar and carbon fibre development, while converting anaerobic digestate into organic soil amendments for regional farmland.",
   },
 ];
 
@@ -67,39 +46,37 @@ const FRAMEWORK_STAGES = [
     step: "01",
     phase: "Resource Sourcing",
     title: "Agricultural Residue Utilization",
-    focus: "Field Diversion",
+    focus: "Supply Chain Traceability",
     description:
-      "Organizing regional procurement of agricultural residues through structured partnerships, providing a practical route into industrial production and an alternative to open-field burning in Northern India.",
-    deliverable: "Supply chain traceability and verified regional sourcing",
+      "Organizing regional procurement of agricultural residues through structured partnerships, providing a practical route into industrial production and an alternative to open-field burning.",
+    deliverable: "Verified regional residue sourcing",
   },
   {
     step: "02",
     phase: "Thermal Efficiency",
     title: "Energy-Efficient Process Design",
-    focus: "Thermal Integration",
+    focus: "Heat Exchange Integration",
     description:
-      "Designing conversion systems with integrated heat-exchange loops, ensuring thermal energy generated during processing is captured and recycled for plant utilities.",
-    deliverable: "Reduced primary fuel consumption and balanced energy budgets",
+      "Designing conversion systems with integrated heat-exchange loops so thermal energy generated during processing is captured and reused across plant utilities.",
+    deliverable: "Balanced campus thermal energy integration",
   },
   {
     step: "03",
     phase: "Water Conservation",
     title: "Closed-Loop Water Management",
-    focus: "Effluent Minimization",
+    focus: "Water Recycling Loops",
     description:
-      "Applying membrane filtration and condensation recycling systems to treat and reuse process water, maintaining water conservation as an essential operational principle.",
-    deliverable:
-      "ZLD engineering standards applied across all processing loops",
+      "Applying membrane filtration and condensate recovery systems to treat and reuse process water throughout facility operations.",
+    deliverable: "Closed-loop process water engineering",
   },
   {
     step: "04",
     phase: "Material Reintegration",
     title: "Circular Materials & Downstream Use",
-    focus: "By-Product Valorization",
+    focus: "By-Product Recovery",
     description:
-      "Developing commercial channels for refined Precipitated Silica, biochar, carbon fibre research, and organic fertilizers, ensuring comprehensive resource recovery from agricultural biomass.",
-    deliverable:
-      "Material lifecycle accounting structured for environmental transparency",
+      "Developing industrial channels for Precipitated Silica, biochar evaluation, and organic soil amendments so recovered biomass outputs serve constructive downstream uses.",
+    deliverable: "Structured resource recovery accounting",
   },
 ];
 
@@ -107,162 +84,100 @@ export default function SustainabilityPage() {
   const [activeStage, setActiveStage] = useState(0);
 
   return (
-    <>
-      {/* Framed Canvas Hero */}
+    <div className="refined-subpage-page">
       <SubpageHero
-        badge="Environmental Stewardship"
+        badge=""
+        telemetryTag=""
+        refined
         title="Responsible Engineering For"
         highlightedText="Sustainable Industrial Growth."
-        description="Embedding resource efficiency, responsible water management, emissions control and circular material utilization into industrial development."
+        description="Embedding resource efficiency, responsible water management, emissions control, and circular material utilization into industrial development."
         imageSrc="/images/hero-facility.png"
         breadcrumbs={[{ label: "Sustainability" }]}
         primaryCtaText="Review Operational Pillars"
         primaryCtaHref="#pillars"
         secondaryCtaText="Explore Feedstock Sourcing"
         secondaryCtaHref="/feedstock"
-        telemetryTag="Environmental Stewardship • Design Accountability"
       />
 
-      {/* Infinite Industrial Ticker */}
-      <MarqueeText
-        phrase="WATER STEWARDSHIP — EMISSION CONTROLS — WASTE HEAT RECOVERY — CIRCULAR RESOURCE RECOVERY — ZERO LIQUID DISCHARGE OBJECTIVES — ENVIRONMENTAL ACCOUNTABILITY — "
-        theme="light"
-      />
-
-      {/* 4 Core Stewardship Pillars */}
+      {/* Core Stewardship Pillars */}
       <section id="pillars" className="py-12 sm:py-16 md:py-28 lg:py-32 bg-[#f6f8f6]">
         <div className="u-container u-container--1 u-container--pad">
           <div className="max-w-3xl mb-12 md:mb-16">
-            <div className="u-ts--1 mb-4 reveal-up">
-              <span className="indicator-dot"></span>
-              <span>Operational Commitments</span>
-            </div>
-            <h2 className="font-sans font-normal text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.12] text-[#13271e] reveal-up delay-100">
-              Four pillars of responsible{" "}
-              <span className="text-[#a0b0a5]">industrial operations.</span>
+            <h2 className="font-sans font-normal text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] tracking-tight leading-[1.1] text-[#13271e] reveal-up">
+              Four pillars of responsible industrial operations.
             </h2>
-            <p className="font-sans text-base md:text-lg text-[#13271e]/80 font-light mt-4 leading-relaxed reveal-up delay-200">
-              Our project planning incorporates environmental engineering
-              priorities across water conservation, air emissions management,
-              energy efficiency, and circular by-product utilization across all
-              planned facilities.
+            <p className="font-sans text-base md:text-lg text-[#13271e]/80 font-normal mt-4 leading-relaxed reveal-up delay-150">
+              Project planning incorporates environmental engineering priorities across water conservation, emissions management, energy efficiency, and circular by-product recovery.
             </p>
           </div>
 
-          {/* Stewardship Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {STEWARDSHIP_PILLARS.map((pillar, idx) => {
-              const Icon = pillar.icon;
-
-              return (
-                <div
-                  key={pillar.id}
-                  className={`p-8 md:p-10 rounded-3xl bg-white border border-[#13271e]/10 shadow-xs flex flex-col justify-between space-y-6 card-interactive reveal-up delay-${(idx + 1) * 75}`}
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-2xl bg-[#f0f4f1] flex items-center justify-center">
-                        <Icon
-                          className="w-6 h-6"
-                          style={{ color: pillar.color }}
-                        />
-                      </div>
-                      <span className="font-mono text-xs uppercase tracking-wider text-[#13271e]/60">
-                        Pillar 0{idx + 1}
-                      </span>
-                    </div>
-
-                    <div>
-                      <span className="font-mono text-xs uppercase tracking-wider text-[#e06425] font-semibold block mb-1">
-                        {pillar.subtitle}
-                      </span>
-                      <h3 className="font-sans font-medium text-2xl text-[#13271e]">
-                        {pillar.title}
-                      </h3>
-                    </div>
-
-                    <p className="font-sans text-sm md:text-base text-[#13271e]/75 font-light leading-relaxed">
-                      {pillar.description}
-                    </p>
-                  </div>
-
-                  {/* Design Alignment Indicator */}
-                  <div className="pt-4 border-t border-[#13271e]/8 flex items-center justify-between">
-                    <span className="font-mono text-xs text-[#13271e]/70">
-                      {pillar.metricLabel}
+            {STEWARDSHIP_PILLARS.map((pillar) => (
+              <div
+                key={pillar.id}
+                className="p-8 md:p-10 rounded-2xl bg-white border border-[#13271e]/12 flex flex-col justify-between space-y-6"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between border-b border-[#13271e]/10 pb-3">
+                    <span className="font-sans text-lg font-medium text-[#e06425]">
+                      {pillar.number}
                     </span>
-                    <span
-                      className="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-[#13271e]/5"
-                      style={{ color: pillar.color }}
-                    >
-                      {pillar.metricValue}
+                    <span className="font-sans text-xs font-medium text-[#13271e]/65">
+                      {pillar.alignment}
                     </span>
                   </div>
+
+                  <h3 className="font-sans font-medium text-2xl text-[#13271e] pt-1">
+                    {pillar.title}
+                  </h3>
+
+                  <p className="font-sans text-sm md:text-[15px] text-[#13271e]/75 font-normal leading-relaxed">
+                    {pillar.description}
+                  </p>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Operational Environmental Management Framework */}
+      {/* Environmental Management Framework */}
       <section className="py-12 sm:py-16 md:py-24 lg:py-28 bg-[#eceee9] border-t border-[#13271e]/8">
         <div className="u-container u-container--1 u-container--pad">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div>
-              <div className="u-ts--1 mb-4 reveal-up">
-                <span className="indicator-dot"></span>
-                <span>Environmental Management</span>
-              </div>
-              <h2 className="font-sans font-normal text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#13271e] reveal-up delay-100">
-                Integrated resource management.
-              </h2>
-            </div>
-            <div className="font-mono text-xs uppercase tracking-wider text-[#13271e]/60 flex items-center gap-2 reveal-up delay-200">
-              <Activity className="w-4 h-4 text-[#e06425]" />
-              <span>Environmental Planning Frameworks</span>
-            </div>
+          <div className="max-w-2xl mb-12">
+            <h2 className="font-sans font-normal text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#13271e] reveal-up">
+              Integrated resource management.
+            </h2>
           </div>
 
-          {/* Stage Selector */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {FRAMEWORK_STAGES.map((stage, idx) => {
               const isSelected = activeStage === idx;
-
               return (
                 <button
                   key={stage.step}
                   type="button"
                   onClick={() => setActiveStage(idx)}
-                  className={`p-6 rounded-2xl text-left border transition-all duration-300 cursor-pointer card-interactive reveal-up delay-${(idx + 1) * 75} ${
+                  className={`p-6 rounded-xl text-left border transition-colors duration-200 cursor-pointer ${
                     isSelected
-                      ? "bg-[#132c21] text-white border-[#132c21] shadow-lg"
-                      : "bg-white text-[#13271e] border-[#13271e]/10 hover:border-[#e06425]/40"
+                      ? "bg-[#132c21] text-white border-[#132c21]"
+                      : "bg-white text-[#13271e] border-[#13271e]/12 hover:border-[#13271e]/35"
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <span
-                      className="font-mono text-2xl font-light"
-                      style={{ color: isSelected ? "#ea6e2d" : "#e06425" }}
-                    >
-                      {stage.step}
-                    </span>
-                    <span
-                      className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded ${
-                        isSelected
-                          ? "bg-white/10 text-white"
-                          : "bg-[#f6f8f6] text-[#2d7a54]"
-                      }`}
-                    >
-                      {stage.focus}
-                    </span>
-                  </div>
+                  <span
+                    className={`block font-sans text-lg font-medium mb-2 ${
+                      isSelected ? "text-[#f9a65c]" : "text-[#e06425]"
+                    }`}
+                  >
+                    {stage.step}
+                  </span>
                   <h3 className="font-sans font-medium text-base mb-1">
                     {stage.title}
                   </h3>
                   <span
-                    className={`font-mono text-xs block ${
-                      isSelected ? "text-white/60" : "text-[#13271e]/60"
+                    className={`font-sans text-xs block ${
+                      isSelected ? "text-white/70" : "text-[#13271e]/60"
                     }`}
                   >
                     {stage.phase}
@@ -272,53 +187,43 @@ export default function SustainabilityPage() {
             })}
           </div>
 
-          {/* Active Stage Detailed Breakdown */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#13271e]/10 shadow-lg card-interactive reveal-up delay-300">
+          <div className="p-8 sm:p-12 rounded-2xl bg-white border border-[#13271e]/12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#e06425] font-semibold">
-                    Stage {FRAMEWORK_STAGES[activeStage].step} Operational
-                    Specification
-                  </span>
-                  <span className="font-mono text-xs text-[#2d7a54] font-medium bg-[#d6e8dc]/40 px-2.5 py-0.5 rounded">
-                    {FRAMEWORK_STAGES[activeStage].focus}
-                  </span>
+                <div className="font-sans text-xs font-medium text-[#e06425]">
+                  Stage {FRAMEWORK_STAGES[activeStage].step} &middot; {FRAMEWORK_STAGES[activeStage].phase}
                 </div>
 
                 <h3 className="font-sans font-medium text-2xl sm:text-3xl text-[#13271e]">
                   {FRAMEWORK_STAGES[activeStage].title}
                 </h3>
 
-                <p className="font-sans text-base text-[#13271e]/80 font-light leading-relaxed">
+                <p className="font-sans text-base text-[#13271e]/80 font-normal leading-relaxed">
                   {FRAMEWORK_STAGES[activeStage].description}
                 </p>
 
-                <div className="pt-2 flex items-center gap-2 text-xs font-mono text-[#2d7a54]">
+                <div className="pt-2 flex items-center gap-2 text-sm font-sans text-[#216142]">
                   <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-                  <span>
-                    Objective: {FRAMEWORK_STAGES[activeStage].deliverable}
-                  </span>
+                  <span>{FRAMEWORK_STAGES[activeStage].deliverable}</span>
                 </div>
               </div>
 
-              <div className="lg:col-span-4 p-6 rounded-2xl bg-[#f6f8f6] border border-[#13271e]/8 space-y-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#13271e]/60 font-semibold block">
-                  Design Benchmark
-                </span>
+              <div className="lg:col-span-4 p-6 rounded-xl bg-[#f6f8f6] border border-[#13271e]/10 space-y-3">
+                <div className="font-sans text-xs font-medium text-[#13271e]/60">
+                  Engineering Focus
+                </div>
                 <div className="font-sans font-medium text-xl text-[#13271e]">
                   {FRAMEWORK_STAGES[activeStage].focus}
                 </div>
-                <p className="font-sans text-xs text-[#13271e]/70 font-light leading-relaxed">
-                  Evaluated against industrial environmental standards and
-                  regional regulatory clearances.
+                <p className="font-sans text-sm text-[#13271e]/75 font-normal leading-relaxed">
+                  Evaluated against applicable industrial environmental standards and regional regulatory clearances.
                 </p>
-                <div className="pt-2 border-t border-[#13271e]/10">
+                <div className="pt-3 border-t border-[#13271e]/10">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase text-[#e06425] font-medium hover:underline"
+                    className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-[#e06425] hover:underline"
                   >
-                    <span>Engage Corporate Desk</span>
+                    <span>Contact Corporate Office</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -328,30 +233,22 @@ export default function SustainabilityPage() {
         </div>
       </section>
 
-      {/* Governance & Verification Callout */}
+      {/* Governance Callout */}
       <section className="py-12 sm:py-16 md:py-28 lg:py-32 bg-[#f6f8f6]">
         <div className="u-container u-container--1 u-container--pad">
-          <div className="p-8 sm:p-12 rounded-3xl bg-[#132c21] text-white flex flex-col md:flex-row items-center justify-between gap-8 card-interactive reveal-up">
+          <div className="p-8 sm:p-12 rounded-2xl bg-[#132c21] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#ea6e2d]">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Governance & Verification Framework</span>
-              </div>
               <h3 className="font-sans font-normal text-2xl sm:text-3xl md:text-4xl">
                 Planning for environmental accountability and transparency.
               </h3>
-              <p className="font-sans text-sm md:text-base text-white/75 font-light leading-relaxed">
-                We maintain a clear distinction between project design targets
-                and operational results. Water reuse systems, emissions
-                controls, and resource accounting are planned in accordance with
-                applicable statutory guidelines and established environmental
-                engineering practices.
+              <p className="font-sans text-sm md:text-base text-white/75 font-normal leading-relaxed">
+                We maintain a clear distinction between project design targets and operational performance. Water reuse systems, emissions controls, and resource accounting are structured around applicable statutory guidelines.
               </p>
             </div>
 
             <Link href="/contact" className="u-btn--1 flex-shrink-0">
               <span className="btn_label">
-                Engage Sustainability Desk
+                Contact Corporate Office
                 <div className="label_corner">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -386,6 +283,6 @@ export default function SustainabilityPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

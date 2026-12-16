@@ -4,27 +4,17 @@ import { submitInquiry, type InquiryResult } from "@/app/actions/inquiry";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import React, { useState } from "react";
 
-interface ContactFormProps {
-  selectedSector?: string;
-  onSectorChange?: (sector: string) => void;
-}
-
-export default function ContactForm({
-  selectedSector,
-  onSectorChange,
-}: ContactFormProps) {
+export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState<InquiryResult | null>(null);
-  const [localSector, setLocalSector] = useState("Precipitated Silica");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     org: "",
+    sector: "Precipitated Silica",
     message: "",
     honeypot: "",
   });
-
-  const activeSector = selectedSector ?? localSector;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,16 +22,14 @@ export default function ContactForm({
     setResult(null);
 
     try {
-      const res = await submitInquiry({
-        ...formData,
-        sector: activeSector,
-      });
+      const res = await submitInquiry(formData);
       setResult(res);
       if (res.success) {
         setFormData({
           name: "",
           email: "",
           org: "",
+          sector: "Precipitated Silica",
           message: "",
           honeypot: "",
         });
@@ -59,27 +47,27 @@ export default function ContactForm({
 
   if (result?.success) {
     return (
-      <div className="py-12 flex flex-col items-center text-center space-y-4">
-        <div className="w-14 h-14 rounded-full bg-[#e9f2ed] text-[#132c21] flex items-center justify-center">
-          <CheckCircle2 className="w-8 h-8" />
+      <div className="py-10 space-y-4">
+        <div className="w-12 h-12 rounded-full bg-[#e9f2ed] text-[#132c21] flex items-center justify-center">
+          <CheckCircle2 className="w-6 h-6" />
         </div>
         <h3 className="font-sans font-medium text-2xl tracking-tight text-[#13271e]">
-          Inquiry Logged With Corporate Desk
+          Inquiry received
         </h3>
         {result.referenceId && (
-          <p className="font-mono text-xs uppercase tracking-wider text-[#e06425]">
+          <p className="font-sans text-sm font-medium text-[#e06425]">
             Reference ID: {result.referenceId}
           </p>
         )}
-        <p className="font-sans text-sm text-[#13271e]/75 max-w-md leading-relaxed">
-          {result.message} Our commercial office reviews all institutional enquiries directly.
+        <p className="font-sans text-sm sm:text-[15px] text-[#13271e]/75 max-w-md leading-relaxed">
+          {result.message} Our team will review your message and respond directly.
         </p>
         <button
           type="button"
           onClick={() => setResult(null)}
-          className="mt-4 px-6 py-3 rounded-lg bg-[#132c21] hover:bg-[#e06425] text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+          className="mt-2 px-5 py-2.5 rounded-md bg-[#132c21] hover:bg-[#e06425] text-white font-sans text-sm font-medium transition-colors cursor-pointer"
         >
-          Submit Another Inquiry
+          Send another inquiry
         </button>
       </div>
     );
@@ -88,7 +76,7 @@ export default function ContactForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {result && !result.success && (
-        <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+        <div className="p-4 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2.5">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{result.message}</span>
         </div>
@@ -113,7 +101,7 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="contact-name"
-            className="block font-mono text-[11px] uppercase tracking-wider text-[#13271e]/80 mb-1.5"
+            className="block font-sans text-sm font-medium text-[#13271e] mb-1.5"
           >
             Full Name <span className="text-[#e06425]">*</span>
           </label>
@@ -121,17 +109,17 @@ export default function ContactForm({
             id="contact-name"
             required
             type="text"
-            placeholder="e.g. Rajesh Sharma"
+            placeholder="Your full name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className={`w-full px-4 py-3 rounded-lg bg-white border text-sm text-[#13271e] placeholder:text-[#13271e]/40 focus:outline-none focus:ring-1 transition-colors ${
+            className={`w-full px-3.5 py-2.5 rounded-md bg-[#f8f9f7] border text-[15px] text-[#13271e] placeholder:text-[#13271e]/40 focus:outline-none focus:ring-1 transition-colors ${
               result?.errors?.name
                 ? "border-red-400 focus:border-red-500 focus:ring-red-400"
-                : "border-[#13271e]/18 hover:border-[#13271e]/35 focus:border-[#132c21] focus:ring-[#132c21]"
+                : "border-[#13271e]/20 hover:border-[#13271e]/40 focus:border-[#132c21] focus:ring-[#132c21]"
             }`}
           />
           {result?.errors?.name && (
-            <span className="text-red-500 font-sans text-[11px] mt-1 block">
+            <span className="text-red-600 font-sans text-xs mt-1 block">
               {result.errors.name}
             </span>
           )}
@@ -140,9 +128,9 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="contact-email"
-            className="block font-mono text-[11px] uppercase tracking-wider text-[#13271e]/80 mb-1.5"
+            className="block font-sans text-sm font-medium text-[#13271e] mb-1.5"
           >
-            Corporate Email <span className="text-[#e06425]">*</span>
+            Work Email <span className="text-[#e06425]">*</span>
           </label>
           <input
             id="contact-email"
@@ -153,14 +141,14 @@ export default function ContactForm({
             onChange={(e) =>
               setFormData({ ...formData, email: e.target.value })
             }
-            className={`w-full px-4 py-3 rounded-lg bg-white border text-sm text-[#13271e] placeholder:text-[#13271e]/40 focus:outline-none focus:ring-1 transition-colors ${
+            className={`w-full px-3.5 py-2.5 rounded-md bg-[#f8f9f7] border text-[15px] text-[#13271e] placeholder:text-[#13271e]/40 focus:outline-none focus:ring-1 transition-colors ${
               result?.errors?.email
                 ? "border-red-400 focus:border-red-500 focus:ring-red-400"
-                : "border-[#13271e]/18 hover:border-[#13271e]/35 focus:border-[#132c21] focus:ring-[#132c21]"
+                : "border-[#13271e]/20 hover:border-[#13271e]/40 focus:border-[#132c21] focus:ring-[#132c21]"
             }`}
           />
           {result?.errors?.email && (
-            <span className="text-red-500 font-sans text-[11px] mt-1 block">
+            <span className="text-red-600 font-sans text-xs mt-1 block">
               {result.errors.email}
             </span>
           )}
@@ -171,25 +159,25 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="contact-org"
-            className="block font-mono text-[11px] uppercase tracking-wider text-[#13271e]/80 mb-1.5"
+            className="block font-sans text-sm font-medium text-[#13271e] mb-1.5"
           >
-            Organization / Entity <span className="text-[#e06425]">*</span>
+            Company or Organization <span className="text-[#e06425]">*</span>
           </label>
           <input
             id="contact-org"
             required
             type="text"
-            placeholder="Company or Enterprise Name"
+            placeholder="Organization name"
             value={formData.org}
             onChange={(e) => setFormData({ ...formData, org: e.target.value })}
-            className={`w-full px-4 py-3 rounded-lg bg-white border text-sm text-[#13271e] placeholder:text-[#13271e]/40 focus:outline-none focus:ring-1 transition-colors ${
+            className={`w-full px-3.5 py-2.5 rounded-md bg-[#f8f9f7] border text-[15px] text-[#13271e] placeholder:text-[#13271e]/40 focus:outline-none focus:ring-1 transition-colors ${
               result?.errors?.org
                 ? "border-red-400 focus:border-red-500 focus:ring-red-400"
-                : "border-[#13271e]/18 hover:border-[#13271e]/35 focus:border-[#132c21] focus:ring-[#132c21]"
+                : "border-[#13271e]/20 hover:border-[#13271e]/40 focus:border-[#132c21] focus:ring-[#132c21]"
             }`}
           />
           {result?.errors?.org && (
-            <span className="text-red-500 font-sans text-[11px] mt-1 block">
+            <span className="text-red-600 font-sans text-xs mt-1 block">
               {result.errors.org}
             </span>
           )}
@@ -198,27 +186,25 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="contact-sector"
-            className="block font-mono text-[11px] uppercase tracking-wider text-[#13271e]/80 mb-1.5"
+            className="block font-sans text-sm font-medium text-[#13271e] mb-1.5"
           >
-            Engagement Domain
+            Business Area
           </label>
           <select
             id="contact-sector"
-            value={activeSector}
-            onChange={(e) => {
-              const nextSector = e.target.value;
-              setLocalSector(nextSector);
-              onSectorChange?.(nextSector);
-            }}
-            className="w-full px-4 py-3 rounded-lg bg-white border border-[#13271e]/18 hover:border-[#13271e]/35 text-sm text-[#13271e] focus:outline-none focus:border-[#132c21] focus:ring-1 focus:ring-[#132c21] transition-colors cursor-pointer"
+            value={formData.sector}
+            onChange={(e) =>
+              setFormData({ ...formData, sector: e.target.value })
+            }
+            className="w-full px-3.5 py-2.5 rounded-md bg-[#f8f9f7] border border-[#13271e]/20 hover:border-[#13271e]/40 text-[15px] text-[#13271e] focus:outline-none focus:border-[#132c21] focus:ring-1 focus:ring-[#132c21] transition-colors cursor-pointer"
           >
             <option value="Precipitated Silica">Precipitated Silica</option>
             <option value="EDSP / EOCM (Renewable Gas)">EDSP / EOCM (Renewable Gas)</option>
             <option value="Sustainable Aviation Fuels (SAF)">Sustainable Aviation Fuel</option>
-            <option value="Feedstock Sourcing & Logistics">Feedstock Sourcing & Logistics</option>
-            <option value="Renewable Energy & Infrastructure">Renewable Energy & Infrastructure</option>
-            <option value="Strategic Partnerships & Development">Strategic Partnerships & Development</option>
-            <option value="General Corporate Engagement">General Corporate Engagement</option>
+            <option value="Feedstock Sourcing & Logistics">Feedstock Sourcing &amp; Logistics</option>
+            <option value="Renewable Energy & Infrastructure">Renewable Energy &amp; Infrastructure</option>
+            <option value="Strategic Partnerships & Development">Strategic Partnerships &amp; Development</option>
+            <option value="General Corporate Engagement">General Corporate</option>
           </select>
         </div>
       </div>
@@ -226,39 +212,41 @@ export default function ContactForm({
       <div>
         <label
           htmlFor="contact-message"
-          className="block font-mono text-[11px] uppercase tracking-wider text-[#13271e]/80 mb-1.5"
+          className="block font-sans text-sm font-medium text-[#13271e] mb-1.5"
         >
-          Inquiry Details
+          Message
         </label>
         <textarea
           id="contact-message"
-          rows={4}
-          placeholder="Outline your organization profile, commercial requirements, or proposed partnership scope..."
+          rows={5}
+          placeholder="Please share details of your inquiry or area of interest."
           value={formData.message}
           onChange={(e) =>
             setFormData({ ...formData, message: e.target.value })
           }
-          className="w-full px-4 py-3 rounded-lg bg-white border border-[#13271e]/18 hover:border-[#13271e]/35 text-sm text-[#13271e] placeholder:text-[#13271e]/40 focus:outline-none focus:border-[#132c21] focus:ring-1 focus:ring-[#132c21] transition-colors resize-none"
+          className="w-full px-3.5 py-2.5 rounded-md bg-[#f8f9f7] border border-[#13271e]/20 hover:border-[#13271e]/40 text-[15px] text-[#13271e] placeholder:text-[#13271e]/40 focus:outline-none focus:border-[#132c21] focus:ring-1 focus:ring-[#132c21] transition-colors resize-none"
         ></textarea>
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full py-4 px-6 rounded-lg bg-[#132c21] hover:bg-[#e06425] disabled:opacity-60 text-white font-mono text-xs uppercase tracking-[0.14em] font-medium flex items-center justify-center gap-2.5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e06425]"
-      >
-        {isSubmitting ? (
-          <>
-            <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Submitting Inquiry...</span>
-          </>
-        ) : (
-          <>
-            <span>Submit Business Inquiry</span>
-            <ArrowRight className="w-4 h-4" />
-          </>
-        )}
-      </button>
+      <div className="pt-1">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-[#132c21] hover:bg-[#e06425] disabled:opacity-60 text-white font-sans text-sm font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e06425]"
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>Sending Inquiry...</span>
+            </>
+          ) : (
+            <>
+              <span>Send Inquiry</span>
+              <ArrowRight className="w-4 h-4" />
+            </>
+          )}
+        </button>
+      </div>
     </form>
   );
 }
