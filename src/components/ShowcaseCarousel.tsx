@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -31,11 +31,28 @@ export default function ShowcaseCarousel({
   items,
 }: ShowcaseCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const count = items.length;
   const current = items[activeIndex] ?? items[0];
 
   const prevSlide = () => setActiveIndex((prev) => (prev - 1 + count) % count);
   const nextSlide = () => setActiveIndex((prev) => (prev + 1) % count);
+
+  useEffect(() => {
+    if (count <= 1 || isHovered || isFocused) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      if (!document.hidden) {
+        setActiveIndex((prev) => (prev + 1) % count);
+      }
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [count, isHovered, isFocused, activeIndex]);
 
   // Clone wrap-around neighbors so adjacent dark cards peek symmetrically on left and right
   const slides = [
@@ -69,7 +86,17 @@ export default function ShowcaseCarousel({
       </div>
 
       {/* Main Carousel Stage */}
-      <div className="relative z-10 w-full flex flex-col">
+      <div
+        className="relative z-10 w-full flex flex-col"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocusCapture={() => setIsFocused(true)}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setIsFocused(false);
+          }
+        }}
+      >
         <div className="u-container u-container--1 u-container--pad text-center mb-8 sm:mb-11">
           <h2
             id="showcase-carousel-title"
