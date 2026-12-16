@@ -39,7 +39,7 @@ const BIO_SILICA_CONFIG: BusinessPageConfig = {
         number: "02",
         title: "Batch Consistency",
         description:
-          "Produced under disciplined quality controls to maintain uniform particle characteristics, moisture balance, and formulation reliability.",
+          "Targeted quality controls designed to maintain uniform particle characteristics, moisture balance, and formulation reliability.",
       },
       {
         number: "03",
@@ -68,19 +68,19 @@ const BIO_SILICA_CONFIG: BusinessPageConfig = {
       {
         step: "02",
         title: "Industrial Infrastructure",
-        summary: "Purpose-built facilities engineered for continuous commercial operation.",
+        summary: "Planned facilities engineered around continuous closed-system handling.",
         detail:
-          "Modern industrial equipment supports closed-system handling, operational discipline, and clean utility management across commercial production.",
+          "Proposed industrial equipment layouts emphasize closed material handling, operational discipline, and clean utility management across future production.",
         image: "/images/bio-silica/process-recovery.jpg",
-        alt: "Modern industrial processing facility",
-        meta: "Plant Reliability",
+        alt: "Modern industrial processing facility concept",
+        meta: "Plant Design",
       },
       {
         step: "03",
         title: "Quality Assurance",
-        summary: "Strict batch testing for physical uniformity and compounding stability.",
+        summary: "Planned batch testing frameworks for physical uniformity and stability.",
         detail:
-          "Finished lots undergo structured quality evaluation for moisture content, physical consistency, and dispersion suitability before release.",
+          "Target quality protocols focus on moisture balance, physical consistency, and dispersion suitability ahead of commercial buyer qualification.",
         image: "/images/bio-silica/process-purification.jpg",
         alt: "Stainless steel quality and industrial processing columns",
         meta: "Material Standards",
@@ -88,21 +88,21 @@ const BIO_SILICA_CONFIG: BusinessPageConfig = {
       {
         step: "04",
         title: "Amorphous White Silica",
-        summary: "Clean precipitated silica suited for demanding industrial formulations.",
+        summary: "Clean precipitated silica profile suited for industrial compounding.",
         detail:
-          "Targeted physical properties support effective rubber reinforcement, paint flatting, viscosity balance, and flow control across diverse end uses.",
+          "Targeted material properties aim to support rubber reinforcement, paint flatting, viscosity balance, and flow control across end uses.",
         image: "/White Powder in Glass Petri Dish.png",
         alt: "Purified white precipitated silica powder",
         meta: "Product Profile",
       },
       {
         step: "05",
-        title: "Domestic Supply Security",
-        summary: "Commercial bulk packaging and dependable dispatch across India.",
+        title: "Domestic Supply Focus",
+        summary: "Developing domestic production to help lower import dependence in India.",
         detail:
-          "Local production reduces supply-chain lead times and import dependency for Indian tyre, rubber, coatings, and chemical manufacturers.",
+          "Building local industrial supply capability aims to shorten delivery lead times for Indian tyre, rubber, coatings, and chemical buyers.",
         image: "/images/Silica Processing Tower at Sunset.png",
-        alt: "Industrial silica facility and storage infrastructure",
+        alt: "Industrial silica facility and storage infrastructure concept",
         meta: "Supply & Logistics",
       },
     ],
@@ -110,14 +110,14 @@ const BIO_SILICA_CONFIG: BusinessPageConfig = {
   applications: {
     heading: "Applications",
     description:
-      "Industrial precipitated silica prepared to meet commercial performance standards across rubber compounding, coatings, and specialty manufacturing.",
+      "Potential industrial applications evaluated for precipitated silica across rubber compounding, coatings, and specialty manufacturing.",
     ctaLabel: "Product Enquiry",
     ctaHref: "/contact",
     cards: [
       {
         title: "Tyres & Rubber",
         description:
-          "Used as a reinforcing filler in passenger and commercial tyre treads and technical rubber components to enhance wet grip, tear strength, and wear resistance.",
+          "Evaluated as a reinforcing filler in passenger and commercial tyre treads and technical rubber components for durability and wear performance.",
         image: "/images/bio-silica/app-tyres-rubber.jpg",
         alt: "Automotive tyre tread rubber reinforced with precipitated silica",
         spanClass: "lg:col-span-7",
@@ -125,7 +125,7 @@ const BIO_SILICA_CONFIG: BusinessPageConfig = {
       {
         title: "Coatings",
         description:
-          "Functions as a matting and thickening additive in industrial coatings and architectural paints to regulate viscosity, gloss control, and anti-settling stability.",
+          "Suited as a matting and thickening additive in industrial coatings and architectural paints for viscosity control and finish consistency.",
         image: "/images/bio-silica/app-coatings.jpg",
         alt: "Smooth architectural coating applied with paint roller",
         spanClass: "lg:col-span-5",
@@ -133,7 +133,7 @@ const BIO_SILICA_CONFIG: BusinessPageConfig = {
       {
         title: "Specialty Products",
         description:
-          "Serves as a free-flow, carrier, and viscosity control agent across industrial sealants, adhesives, and specialty chemical mixes.",
+          "Designed for free-flow, carrier, and viscosity control roles across industrial sealants, adhesives, and specialty mixes.",
         image: "/images/bio-silica/app-specialty-products.jpg",
         alt: "Specialty industrial sealant formulated with precipitated silica",
         spanClass: "lg:col-span-5",
@@ -141,7 +141,7 @@ const BIO_SILICA_CONFIG: BusinessPageConfig = {
       {
         title: "Advanced Industrial Materials",
         description:
-          "Supports heavy industrial rubber goods and construction additives, alongside ongoing R&D evaluating purified silicon pathways for solar and electronics.",
+          "Targets heavy industrial rubber goods and construction additives, alongside ongoing evaluation of purified silicon pathways for solar and electronics.",
         image: "/images/bio-silica/app-advanced-materials.jpg",
         alt: "Vulcanised rubber and industrial composite materials",
         spanClass: "lg:col-span-7",

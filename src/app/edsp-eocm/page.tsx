@@ -8,7 +8,7 @@ const EDSP_CONFIG: BusinessPageConfig = {
     title: "Energy That Begins With Nature:",
     highlightedText: "EDSP / EOCM.",
     description:
-      "Developing domestic renewable gas and clean nutrient infrastructure from agricultural crop residues through Rivanta's EDSP / EOCM platform.",
+      "Developing proposed domestic renewable gas and organic nutrient pathways from agricultural residues through Rivanta's EDSP / EOCM platform.",
     imageSrc: "/images/edsp-eocm/edsp-hero.jpg",
     breadcrumbLabel: "EDSP / EOCM",
     primaryCtaText: "Explore Applications",
@@ -18,14 +18,14 @@ const EDSP_CONFIG: BusinessPageConfig = {
   intro: {
     heading: "Clean gaseous fuel and soil value from farm residues.",
     description:
-      "Seasonal agricultural residues represent an abundant domestic resource. Through Rivanta's EDSP / EOCM program, organized rural crop biomass is turned into pressurized, methane-rich renewable gas alongside organic soil amendments.",
+      "Seasonal agricultural residues hold potential as a domestic clean-energy resource. Through Rivanta's planned EDSP / EOCM program, organized rural crop biomass is evaluated for conversion into pressurized, methane-rich renewable gas and organic soil inputs.",
     leftImage: {
       src: "/images/farm-land.jpg",
       alt: "Indian farmland supporting seasonal crop residue sourcing",
     },
     rightImage: {
       src: "/images/edsp-eocm/edsp-intro-gas.jpg",
-      alt: "High-pressure stainless steel renewable gas manifold and gauges",
+      alt: "High-pressure stainless steel renewable gas manifold concept",
       objectPositionClass: "object-center",
     },
     pillars: [
@@ -33,115 +33,115 @@ const EDSP_CONFIG: BusinessPageConfig = {
         number: "01",
         title: "Regional Sourcing",
         description:
-          "Organized agricultural residue aggregation creates dependable feedstock streams while offering farmers an alternative to open-field burning.",
+          "Evaluating organized agricultural residue collection to create reliable feedstock streams alongside regional farming communities.",
       },
       {
         number: "02",
-        title: "Pressurized Renewable Gas",
+        title: "Renewable Gas Concept",
         description:
-          "Purified, methane-rich gaseous fuel metered cleanly as a domestic replacement for imported natural gas in transport and factory heat.",
+          "Designed to yield purified, methane-rich gaseous fuel intended as a domestic alternative to fossil gas in transport and factory heat.",
       },
       {
         number: "03",
         title: "Circular Soil Value",
         description:
-          "Nutrient-dense organic co-products are recovered to restore organic carbon and support healthier agricultural soil across local farming belts.",
+          "Evaluating organic digestate recovery to help restore soil organic carbon and support healthier agricultural land across sourcing belts.",
       },
     ],
   },
   showcase: {
-    heading: "Platform Strengths & Output",
+    heading: "Platform Direction & Potential",
     subheading:
-      "Integrating closed-vessel plant reliability, pressurized gas quality, and rural biomass partnerships into dependable domestic energy.",
-    ariaLabel: "EDSP and EOCM strengths and output",
+      "Key technical, sourcing, and infrastructure concepts shaping Rivanta's planned renewable gas development.",
+    ariaLabel: "EDSP and EOCM platform direction",
     items: [
       {
         step: "01",
-        title: "Integrated Green Campus",
-        summary: "Purpose-built facilities pairing insulated digesters with gas upgrading skids.",
+        title: "Integrated Campus Concept",
+        summary: "Planned facilities pairing enclosed digesters with gas upgrading skids.",
         detail:
-          "Planned campus infrastructure combines enclosed digestion domes, stainless upgrading columns, and utility recovery inside one clean operational site.",
+          "Proposed campus architecture integrates enclosed digestion systems, upgrading units, and utility recovery inside a coordinated industrial layout.",
         image: "/images/edsp-eocm/edsp-hero.jpg",
-        alt: "Forest-green anaerobic digester domes and stainless gas upgrading plant",
-        meta: "Campus Infrastructure",
+        alt: "Concept illustration of renewable gas domes and upgrading plant",
+        meta: "Campus Planning",
       },
       {
         step: "02",
         title: "Enclosed Plant Systems",
-        summary: "Continuous closed-loop handling engineered for stable commercial output.",
+        summary: "Closed-vessel configurations evaluated for steady industrial operation.",
         detail:
-          "Elevated piping networks and dedicated membrane upgrading modules regulate pressure, purity, and consistent gas output around the clock.",
+          "Engineering evaluations focus on enclosed piping networks and membrane upgrading modules to manage gas purity and utility balance.",
         image: "/images/edsp-eocm/edsp-plant-system.jpg",
-        alt: "Insulated anaerobic digesters and stainless gas upgrading skid",
-        meta: "Plant Reliability",
+        alt: "Concept illustration of anaerobic digesters and gas upgrading skid",
+        meta: "Plant Engineering",
       },
       {
         step: "03",
-        title: "Caloric Fuel Quality",
-        summary: "High-purity pressurized renewable gas matched to natural gas standards.",
+        title: "Target Fuel Standards",
+        summary: "Intended to match natural-gas-equivalent methane purity for commercial use.",
         detail:
-          "Metered compression manifolds deliver clean, dry gaseous energy ready for commercial CNG dispensing, pipeline injection, and industrial burners.",
+          "Planned compression and metering systems target dry, clean gaseous fuel parameters suited for industrial thermal and fleet applications.",
         image: "/images/edsp-eocm/edsp-intro-gas.jpg",
-        alt: "Brushed stainless high-pressure gas valves and pressure gauges",
-        meta: "Fuel Standards",
+        alt: "High-pressure stainless gas valves and pressure gauges",
+        meta: "Target Quality",
       },
       {
         step: "04",
-        title: "Industrial Heat Integration",
-        summary: "Reliable gaseous energy piped straight into steam and manufacturing headers.",
+        title: "Industrial Heat Potential",
+        summary: "Evaluating domestic gaseous energy options for factory steam and thermal headers.",
         detail:
-          "Clean stainless distribution skids allow factories to adopt dependable domestic gas across boilers, kilns, and captive thermal operations.",
+          "Planned off-take models assess how regional manufacturers can transition boilers, kilns, and process heaters toward local renewable gas.",
         image: "/images/edsp-eocm/edsp-thermal.jpg",
-        alt: "Industrial factory boiler and gas distribution hall",
-        meta: "Thermal Energy",
+        alt: "Industrial factory boiler and gas manifold hall concept",
+        meta: "Thermal Off-Take",
       },
       {
         step: "05",
         title: "Clean Fleet Fueling",
-        summary: "Supporting commercial transit and logistics fleets running on clean gas.",
+        summary: "Long-term pathway supporting commercial transit and cargo fleets.",
         detail:
-          "Pressurized renewable gas serves city buses, cargo hauliers, and commercial distribution stations seeking domestic lower-emission fuel.",
+          "Compressed renewable gas is evaluated as an alternative domestic fuel option for compatible city buses and regional logistics vehicles.",
         image: "/images/edsp-eocm/edsp-mobility.jpg",
-        alt: "Silver commercial bus refueling at green clean-gas canopy",
-        meta: "Clean Mobility",
+        alt: "Commercial bus refueling at clean-gas canopy concept",
+        meta: "Mobility Pathway",
       },
     ],
   },
   applications: {
     heading: "Applications",
     description:
-      "Reliable clean gaseous fuel and organic agricultural co-products built for transport fleets, factory heat, and rural supply chains.",
+      "Intended end-use sectors evaluated for domestic renewable gas and organic co-products as facility development progresses.",
     ctaLabel: "Product Enquiry",
     ctaHref: "/contact",
     cards: [
       {
         title: "Clean Mobility & Fleets",
         description:
-          "Supplying compressed renewable gas for commercial buses, regional hauliers, and clean-fuel dispensing networks.",
+          "Evaluating compressed renewable gas off-take for commercial buses, regional hauliers, and clean-fuel dispensing networks.",
         image: "/images/edsp-eocm/edsp-mobility.jpg",
-        alt: "Commercial passenger bus refueling at compressed gas station",
+        alt: "Commercial passenger bus refueling at compressed gas station concept",
         spanClass: "lg:col-span-7",
       },
       {
         title: "Industrial Thermal Systems",
         description:
-          "Providing dependable domestic gaseous fuel piped directly into factory boilers, steam manifolds, and process heaters.",
+          "Potential domestic gaseous fuel option designed for factory boilers, steam manifolds, and manufacturing process heaters.",
         image: "/images/edsp-eocm/edsp-thermal.jpg",
         alt: "Industrial boiler hall with insulated stainless gas manifolds",
         spanClass: "lg:col-span-5",
       },
       {
-        title: "Plant & Grid Supply",
+        title: "Gas Grid & Cascade Supply",
         description:
-          "Delivering metered high-purity gas compatible with city gas networks and high-pressure cascade off-take logistics.",
+          "Studying compatibility with regional city gas distribution networks and high-pressure cascade off-take logistics.",
         image: "/images/edsp-eocm/edsp-plant-system.jpg",
-        alt: "Modern digester domes and stainless gas upgrading module",
+        alt: "Digester domes and stainless gas upgrading module concept",
         spanClass: "lg:col-span-5",
       },
       {
-        title: "Organic Fertilizers & Rural Networks",
+        title: "Organic Soil Amendments",
         description:
-          "Connecting structured paddy-straw sourcing with organic soil recovery to return lasting agronomic value to farmland.",
+          "Evaluating nutrient-rich organic co-products alongside organized rural straw sourcing to support agricultural soil health.",
         image: "/images/edsp-organic-fertilizer-processing.jpg",
         alt: "Organic fertilizer and agricultural residue value stream",
         spanClass: "lg:col-span-7",
