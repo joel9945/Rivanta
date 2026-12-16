@@ -23,6 +23,7 @@ interface SubpageHeroProps {
   secondaryCtaText?: string;
   secondaryCtaHref?: string;
   telemetryTag?: string;
+  refined?: boolean;
 }
 
 export default function SubpageHero({
@@ -38,6 +39,7 @@ export default function SubpageHero({
   secondaryCtaText,
   secondaryCtaHref,
   telemetryTag = "Industrial Development • Environmental Planning",
+  refined = false,
 }: SubpageHeroProps) {
   const canvasRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -100,9 +102,11 @@ export default function SubpageHero({
               className="object-cover rounded-[inherit] scale-105 transition-transform duration-1000 ease-out animate-ken-burns"
               priority
             />
-            {/* Dark nature-tech forest overlay with warm terracotta spotlight */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0e2219]/95 via-[#0e2219]/75 to-[#0e2219]/55" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(224,100,37,0.22),_transparent_65%)]" />
+            {/* Dark nature-tech forest overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0e2219]/92 via-[#0e2219]/70 to-[#0e2219]/48" />
+            {!refined && (
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(224,100,37,0.22),_transparent_65%)]" />
+            )}
           </div>
         ) : (
           <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit]">
@@ -129,7 +133,11 @@ export default function SubpageHero({
           <div className="pt-16 sm:pt-20 md:pt-24 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-hero-1">
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-white/60 flex-wrap"
+              className={
+                refined
+                  ? "flex items-center gap-1.5 font-sans text-xs sm:text-sm font-normal text-white/75 flex-wrap"
+                  : "flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-white/60 flex-wrap"
+              }
             >
               <Link
                 href="/"
@@ -157,25 +165,29 @@ export default function SubpageHero({
             </nav>
 
             {/* Industrial Telemetry Tag matching Homepage Hero */}
-            <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 border border-white/15 backdrop-blur-md font-mono text-[11px] uppercase tracking-wider text-white/90">
-              <span className="w-2 h-2 rounded-full bg-[#ea6e2d] radar-dot" />
-              <span>{telemetryTag}</span>
-            </div>
+            {!refined && telemetryTag && (
+              <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 border border-white/15 backdrop-blur-md font-mono text-[11px] uppercase tracking-wider text-white/90">
+                <span className="w-2 h-2 rounded-full bg-[#ea6e2d] radar-dot" />
+                <span>{telemetryTag}</span>
+              </div>
+            )}
           </div>
 
           {/* Main Headline Area */}
           <div className="my-auto py-6 sm:py-8 md:py-12 animate-hero-2">
             {/* Category Badge Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md font-mono text-xs uppercase tracking-wider text-white/90 mb-4 sm:mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#ea6e2d] radar-dot" />
-              <span>{badge}</span>
-            </div>
+            {!refined && badge && (
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md font-mono text-xs uppercase tracking-wider text-white/90 mb-4 sm:mb-6">
+                <span className="w-2 h-2 rounded-full bg-[#ea6e2d] radar-dot" />
+                <span>{badge}</span>
+              </div>
+            )}
 
             {/* Large Display Typography */}
             <h1 className="font-sans font-light text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] tracking-tight leading-[1.05] text-white max-w-5xl">
               {title}{" "}
               {highlightedText && (
-                <span className="font-bold shimmer-headline">
+                <span className={refined ? "font-bold text-[#f9a65c]" : "font-bold shimmer-headline"}>
                   {highlightedText}
                 </span>
               )}

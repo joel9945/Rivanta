@@ -1,0 +1,61 @@
+/* Scoped refinements for /bio-silica: remove artificial orange glow and heavy drop-shadows without altering global styles. */
+.bio-silica-page .subpage-frame-canvas {
+  box-shadow: none;
+}
+
+.bio-silica-page .u-btn--1,
+.bio-silica-page .u-btn--1:hover {
+  box-shadow: none;
+}
+
+.bio-silica-page .u-btn--1:hover .btn_icon_arrow {
+  filter: none;
+}
+
+.bio-silica-page .u-btn--3:hover {
+  box-shadow: none;
+}
+
+/* Process carousel stage sizing and centering (matches Rivanta homepage showcase theme) */
+.bio-silica-process-carousel {
+  --slide-w: calc(100vw - 2rem);
+  --slide-gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .bio-silica-process-carousel {
+    --slide-w: min(76vw, 760px);
+    --slide-gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bio-silica-process-carousel {
+    --slide-w: min(64vw, 840px);
+    --slide-gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .bio-silica-process-carousel {
+    --slide-w: 880px;
+    --slide-gap: 2rem;
+  }
+}
+
+.bio-silica-process-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--slide-gap);
+  transform: translateX(
+    calc(50% - var(--slide-w) / 2 - var(--track-index, 1) * (var(--slide-w) + var(--slide-gap)))
+  );
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-silica-process-track {
+    transition: none;
+  }
+}
