@@ -8,7 +8,7 @@ const SAF_CONFIG: BusinessPageConfig = {
     title: "Exploring The Future Of",
     highlightedText: "Aviation Fuels.",
     description:
-      "Evaluating drop-in sustainable aviation fuel opportunities anchored in non-food agricultural biomass, analytical fuel validation, and strategic industry partnerships.",
+      "Evaluating commercial drop-in sustainable aviation fuel routes built on non-food agricultural biomass and qualified technology partnerships.",
     imageSrc: "/images/saf/saf-facility.jpg",
     breadcrumbLabel: "Sustainable Aviation Fuels",
     primaryCtaText: "Explore Focus Areas",
@@ -16,9 +16,9 @@ const SAF_CONFIG: BusinessPageConfig = {
     secondaryCtaHref: "/contact",
   },
   intro: {
-    heading: "Cleaner aviation fuel built on agricultural biomass.",
+    heading: "Drop-in aviation fuel built on agricultural biomass.",
     description:
-      "Commercial aviation relies on high-energy liquid fuels compatible with existing turbine aircraft and airport fueling systems. Rivanta Green is evaluating non-food agricultural residue pathways to participate responsibly in India's clean aviation fuel transition.",
+      "Long-haul commercial aviation requires high-energy liquid fuel compatible with current jet engines and airport fuel networks. Rivanta Green is conducting feasibility studies to produce aviation fuel from non-food crop residues without displacing edible crops.",
     leftImage: {
       src: "/images/saf/saf-intro-biomass.jpg",
       alt: "Baled golden agricultural straw across harvested Indian farmland",
@@ -31,117 +31,117 @@ const SAF_CONFIG: BusinessPageConfig = {
     pillars: [
       {
         number: "01",
-        title: "Non-Food Feedstock",
+        title: "Feedstock Economics",
         description:
-          "Sourcing plans center strictly on post-harvest agricultural straw and non-food crop residues so aviation fuels never compete with farmland food crops.",
+          "Assessing regional volume, harvest logistics, and pricing across surplus paddy straw and non-food agricultural residues.",
       },
       {
         number: "02",
-        title: "Drop-In Compatibility",
+        title: "Drop-In Jet Parity",
         description:
-          "Targeting full physical and combustion parity with conventional jet kerosene across current aircraft fleets, hydrant lines, and airport storage.",
+          "Targeting full physical compatibility with conventional Jet A-1 across aircraft fuel tanks, airport hydrants, and storage depots.",
       },
       {
         number: "03",
-        title: "Standards Readiness",
+        title: "Regulatory Readiness",
         description:
-          "Feasibility work prioritizes analytical characterization, blending evaluation, and strict alignment with international aviation fuel standards.",
+          "Structuring technical feasibility around international aviation certification, blend limits, and lifecycle carbon accounting.",
       },
     ],
   },
   showcase: {
     heading: "Strategic Pillars & Feasibility",
     subheading:
-      "Structured around non-food biomass security, rigorous analytical qualification, and airport-ready fuel distribution.",
+      "Key engineering, supply-chain, and qualification milestones guiding Rivanta's sustainable aviation fuel feasibility work.",
     ariaLabel: "Sustainable aviation fuel strategic pillars",
     items: [
       {
         step: "01",
-        title: "Non-Food Crop Residues",
-        summary: "Regional agricultural straw bales aggregated without competing with food crops.",
+        title: "Rural Biomass Supply",
+        summary: "Organized crop-residue collection across major agricultural belts.",
         detail:
-          "Reliable rural aggregation of post-harvest straw and crop residues builds the domestic feedstock base needed ahead of industrial fuel development.",
+          "Consistent fuel output starts with dependable rural aggregation, baling, and covered storage of surplus post-harvest agricultural straw.",
         image: "/images/saf/saf-intro-biomass.jpg",
         alt: "Stacked golden crop residue straw bales in rural field",
-        meta: "Feedstock Base",
+        meta: "Supply Security",
       },
       {
         step: "02",
-        title: "Drop-In Aviation Quality",
-        summary: "Refined liquid fuel characteristics calibrated for modern jet engines.",
+        title: "Synthetic Kerosene Profile",
+        summary: "Clean hydrocarbon fuel suited for direct commercial blending.",
         detail:
-          "Targeting clean, high-energy synthetic aviation kerosene suited for direct blending within established jet fuel specifications and aircraft hardware.",
+          "Alternative jet fuels must match petroleum kerosene in energy density and combustion behaviour so commercial aircraft require zero engine modification.",
         image: "/images/saf/saf-intro-fuel.jpg",
         alt: "Analytical fuel sample flask on stainless lab bench",
-        meta: "Fuel Performance",
+        meta: "Fuel Chemistry",
       },
       {
         step: "03",
-        title: "Analytical Qualification",
-        summary: "Strict laboratory validation against international aviation benchmarks.",
+        title: "Blend Qualification & QA",
+        summary: "Independent fuel specification testing required prior to acceptance.",
         detail:
-          "Candidate blends require thorough testing for thermal stability, cold-flow performance, and purity prior to regulatory approval or supply.",
+          "Produced batches must clear multi-stage laboratory inspection, hydrocarbon verification, and trace-impurity checks before airline off-take.",
         image: "/images/saf/saf-testing.jpg",
         alt: "Aviation fuel quality characterization laboratory",
-        meta: "Standards & QA",
+        meta: "Laboratory Testing",
       },
       {
         step: "04",
-        title: "Clean-Fuel Infrastructure",
-        summary: "Evaluating bankable engineering routes with qualified technology partners.",
+        title: "Licensor Engineering",
+        summary: "Working with established aviation-fuel technology licensors.",
         detail:
-          "Rivanta is conducting structured technical and commercial evaluations with established aviation-fuel licensors before committing facility capital.",
+          "Rivanta is evaluating proven conversion configurations alongside global process licensors before advancing toward detailed facility engineering.",
         image: "/images/saf/saf-facility.jpg",
         alt: "Stainless steel clean-fuel columns at golden hour",
-        meta: "Feasibility Review",
+        meta: "Technology Partners",
       },
       {
         step: "05",
-        title: "Airport Depot Readiness",
-        summary: "Designed to integrate cleanly with bulk storage and metered blending systems.",
+        title: "Airport Terminal Integration",
+        summary: "Prepared for regulated aviation tank farms and pipeline transfer.",
         detail:
-          "Future supply planning aligns with regulated aviation tank farms, pipeline custody transfer, and India's indicative airline blending targets.",
+          "Plant output logistics are planned around standard airport fuel depot storage, metered blending skids, and scheduled airline uplift corridors.",
         image: "/images/saf/saf-terminal.jpg",
         alt: "Aviation fuel storage tanks and metered pipeline manifolds",
-        meta: "Blending Logistics",
+        meta: "Distribution Logistics",
       },
     ],
   },
   applications: {
     heading: "Focus Areas",
     description:
-      "Evaluating commercial viability, analytical standards, and regional biomass logistics for India's sustainable aviation ecosystem.",
+      "Engaging commercial airlines, fuel distributors, testing laboratories, and regional farming networks ahead of India's blending mandates.",
     ctaLabel: "Technical Enquiry",
     ctaHref: "/contact",
     cards: [
       {
-        title: "Commercial Airline Fleets",
+        title: "Commercial Airlines",
         description:
-          "Evaluating sustainable aviation fuel routes compatible with commercial passenger aircraft operations and long-term blending programs.",
+          "Airlines need certified drop-in blends that meet fleet safety requirements and cut net lifecycle aviation emissions.",
         image: "/images/saf/saf-airlines.jpg",
         alt: "Commercial jetliner wing above illuminated cloud layer",
         spanClass: "lg:col-span-7",
       },
       {
-        title: "Fuel Terminals & Blending",
+        title: "Aviation Fuel Terminals",
         description:
-          "Aligning future output specifications with regulated tank farms, pipeline transfer skids, and airport depot operations.",
+          "Airport storage operators require consistent blend specifications for safe custody transfer, hydrant distribution, and refuelling.",
         image: "/images/saf/saf-terminal.jpg",
         alt: "Clean aviation fuel storage depot and pipeline manifold",
         spanClass: "lg:col-span-5",
       },
       {
-        title: "Laboratory & Spec Verification",
+        title: "Quality & Testing Laboratories",
         description:
-          "Prioritizing analytical fuel testing, batch quality controls, and international aviation standard qualification.",
+          "Commercial approval depends on accredited batch inspection and ongoing verification against international jet fuel standards.",
         image: "/images/saf/saf-testing.jpg",
         alt: "Aviation fuel quality testing laboratory",
         spanClass: "lg:col-span-5",
       },
       {
-        title: "Agricultural Biomass Chains",
+        title: "Agricultural Residue Aggregators",
         description:
-          "Connecting organized rural straw collection directly to long-term domestic clean aviation fuel development.",
+          "Long-term sourcing contracts give farmers and rural FPOs a reliable industrial buyer for surplus crop straw.",
         image: "/images/saf/saf-intro-biomass.jpg",
         alt: "Stacked post-harvest agricultural straw bales",
         spanClass: "lg:col-span-7",
